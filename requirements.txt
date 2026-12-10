@@ -1,0 +1,7 @@
+# Outils données (téléchargement, import, notebooks)
+kagglehub>=1.0
+pandas>=2.2
+numpy>=2.0
+psycopg[binary]>=3.2
+matplotlib>=3.9
+jupyter
