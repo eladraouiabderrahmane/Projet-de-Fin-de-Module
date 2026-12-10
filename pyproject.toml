@@ -1,0 +1,9 @@
+[project]
+name = "support-multi-agents"
+version = "0.1.0"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+markers = ["integration: nécessite la base PostgreSQL lancée (docker compose up -d) et les données importées"]
