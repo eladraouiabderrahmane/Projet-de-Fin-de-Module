@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - name: Installation
+        run: pip install -r backend/requirements.txt pytest
+      - name: Tests
+        # sans base de données, les tests d'intégration sont ignorés automatiquement
+        run: python -m pytest -v -rs
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Construction de l'image de l'API
+        run: docker build -f backend/Dockerfile -t support-api .
