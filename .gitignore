@@ -1,0 +1,35 @@
+# Données brutes et intermédiaires (jamais versionnées, voir data/README.md)
+data/raw/
+data/interim/
+data/processed/
+*.part
+
+# Secrets
+.env
+.env.*
+!.env.example
+kaggle.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Node / Next.js
+node_modules/
+.next/
+
+# ML
+mlruns/
+*.pkl
+*.joblib
+
+# Éditeurs / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+~$*
