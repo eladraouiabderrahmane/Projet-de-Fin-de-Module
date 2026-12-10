@@ -1,0 +1,5 @@
+# Le contexte de build ne doit contenir que le code (data/raw pèse plus d'1 Go)
+*
+!agents/
+!backend/
+**/__pycache__
