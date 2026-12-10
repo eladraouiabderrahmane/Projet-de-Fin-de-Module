@@ -1,0 +1,358 @@
+% !TEX program = pdflatex
+% ======================================================================
+%  PFA : compte rendu d'avancement, fin de la semaine 2 (livrable L2)
+%  Module : Développement et déploiement d'applications intelligentes
+%
+%  MODE D'EMPLOI
+%  1. Renseignez le bloc « Informations de l'équipe » ci-dessous.
+%  2. Remplacez chaque zone \zone{...} par votre réponse.
+%  3. Cochez une case en remplaçant \case par \coche.
+%  4. Passez \consignestrue à \consignesfalse avant de rendre le document.
+%  5. Compilez avec pdflatex (deux passes) et déposez le PDF dans le dépôt :
+%     docs/compte-rendu-semaine2.pdf
+% ======================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+% Le français est chargé s'il est installé (Overleaf, TeX Live complet).
+\IfFileExists{french.ldf}{%
+  \usepackage[french]{babel}\frenchsetup{StandardLists=true}}{}
+\usepackage[margin=2.2cm,headheight=15pt]{geometry}
+\usepackage{xcolor}
+\usepackage{array,tabularx,booktabs}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{amssymb}
+\usepackage{titlesec}
+\usepackage{needspace}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+
+% ---------------------------------------------------------------------
+%  Informations de l'équipe (À REMPLIR)
+% ---------------------------------------------------------------------
+\newcommand{\NomCourt}{Support multi-agents}
+\newcommand{\NumProjet}{n\textsuperscript{o} 43}
+\newcommand{\IntituleProjet}{Système multi-agents de support client e-commerce}
+\newcommand{\Depot}{https://github.com/eladraouiabderrahmane/Projet-de-Fin-de-Module}
+\newcommand{\CommitRef}{tag \texttt{L2}}
+\newcommand{\DateRemise}{\zone{JJ/MM/AAAA}}
+\newcommand{\Coordinateur}{\zone{Nom Prénom}}
+
+% Affichage des consignes : \consignesfalse avant de rendre le document
+\newif\ifconsignes
+\consignestrue
+
+% ---------------------------------------------------------------------
+%  Mise en forme
+% ---------------------------------------------------------------------
+\definecolor{encre}{HTML}{12343B}
+\definecolor{accent}{HTML}{0F766E}
+\definecolor{fond}{HTML}{EAF3F2}
+\definecolor{aremplir}{HTML}{B45309}
+
+\newcommand{\zone}[1]{\textcolor{aremplir}{\itshape #1}}
+\newcommand{\case}{$\square$}
+\newcommand{\coche}{$\boxtimes$}
+
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\renewcommand{\arraystretch}{1.35}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlist{nosep,leftmargin=1.4em}
+
+\titleformat{\section}{\large\bfseries\color{encre}}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{14pt}{4pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{encre} PFA, compte rendu d'avancement, semaine 2}
+\fancyhead[R]{\small\color{encre}\NomCourt}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newtcolorbox{consigne}{colback=fond,colframe=fond,boxrule=0pt,arc=2mm,
+  left=3mm,right=3mm,top=2mm,bottom=2mm,fontupper=\small}
+
+\hypersetup{pdftitle={PFA, compte rendu d'avancement, semaine 2},pdfauthor={\NomCourt}}
+
+% ======================================================================
+\begin{document}
+
+\begin{center}
+  {\small\color{accent}\bfseries Développement et déploiement d'applications intelligentes}\\[4pt]
+  {\LARGE\bfseries\color{encre} Compte rendu d'avancement du PFA}\\[4pt]
+  {\large\color{encre} Fin de la semaine 2 : livrable L2, « MVP mesuré »}
+\end{center}
+
+\ifconsignes
+\begin{consigne}
+\textbf{Consignes (à masquer avant la remise avec \texttt{\textbackslash consignesfalse}).}
+Ce compte rendu justifie l'avancement du projet à la fin de la semaine 2. Il sert de support
+à la note de suivi de cette semaine (10 points) : livrable démontré (5 points), compte rendu
+tenu et honnête (2,5 points), contribution par membre (2,5 points).
+\begin{itemize}
+  \item \textbf{Longueur :} 4 pages maximum, hors annexes. Des phrases courtes, des chiffres, des liens.
+  \item \textbf{Preuves :} chaque affirmation renvoie à un commit, une \emph{pull request}, une
+        exécution de la CI ou une capture. Une ligne sans preuve compte comme non faite.
+  \item \textbf{Honnêteté :} un retard expliqué vaut mieux qu'un retard caché. Les écarts se
+        déclarent à la rubrique~\ref{sec:ecarts}.
+  \item \textbf{Remise :} PDF déposé dans le dépôt, fichier \texttt{docs/compte-rendu-semaine2.pdf},
+        au plus tard à la fin de la semaine 2.
+\end{itemize}
+\end{consigne}
+\fi
+
+% ---------------------------------------------------------------------
+\section{Identification}
+
+\begin{tabularx}{\linewidth}{@{}P{4.6cm}L@{}}
+\toprule
+Projet & \NumProjet{} : \IntituleProjet \\
+Nom court & \NomCourt \\
+Dépôt GitHub & \url{\Depot} \\
+Version de référence du livrable & \CommitRef \\
+Coordinateur & \Coordinateur \\
+Date de remise & \DateRemise \\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\begin{tabularx}{\linewidth}{@{}LP{4.2cm}P{4.2cm}@{}}
+\toprule
+\textbf{Membre (nom et prénom)} & \textbf{Compte GitHub} & \textbf{Rôle principal} \\
+\midrule
+El Adraoui Abderrahmane & \texttt{eladraouiabderrahmane} & \zone{à compléter} \\
+Koukham Anas & \texttt{anaskoukham49} & \zone{à compléter} \\
+Azridou Mosàb & \texttt{mosabazridou-web} & \zone{à compléter} \\
+\bottomrule
+\end{tabularx}
+
+% ---------------------------------------------------------------------
+\section{Synthèse de l'avancement}
+
+\textbf{État global à la fin de la semaine 2 :}\\
+\mbox{\case~en avance} \quad \mbox{\case~conforme au planning} \quad \mbox{\case~en retard rattrapable} \quad \mbox{\case~en retard critique}
+
+\textbf{En cinq lignes au plus :} ce qui fonctionne aujourd'hui, ce qui manque, et le principal
+risque pour la semaine 3.
+
+Le scénario « Où est ma commande ? » fonctionne de bout en bout sur les données réelles Olist
+(99\,441 commandes) via l'API : 18 cas réussis sur 20, p95 de 3,4~s. Les scénarios dégradés
+(escalade avec ticket, demande de précision, blocage des injections) sont en place.
+Il manque les agents Retours, FAQ et Analyste, l'interface Next.js et le classifieur d'intentions
+entraîné. Risque principal : le périmètre restant est large pour la semaine 3.
+
+% ---------------------------------------------------------------------
+\needspace{7cm}
+\section{Rappel du périmètre validé}
+
+\textbf{Scénario principal} (une entrée, un résultat visible) : le client demande « Où est ma
+commande ? » ; le Triage détecte l'intention, l'agent Commande lit la commande dans PostgreSQL
+(vue \texttt{v\_orders}) et répond avec le statut, la date prévue et le retard calculé.
+
+\textbf{Scénario dégradé} (abstention, demande de précision ou passage à un humain) : colis bloqué,
+retard de plus de 7 jours, client mécontent, demande de conseiller ou demande hors périmètre
+$\Rightarrow$ ticket pour un humain ; message vague $\Rightarrow$ demande de précision ;
+injection de prompt $\Rightarrow$ refus.
+
+\begin{tabularx}{\linewidth}{@{}P{0.7cm}LP{2.6cm}P{2.3cm}P{3.6cm}@{}}
+\toprule
+\textbf{N\textsuperscript{o}} & \textbf{Fonctionnalité du MVP} & \textbf{Responsable} & \textbf{État} & \textbf{Preuve} \\
+\midrule
+1 & Base PostgreSQL et import Olist (dates décalées, vues à la date courante) & \zone{nom} & fait & \texttt{ea47b8f} \\
+2 & Triage (règles) et agent Commande & \zone{nom} & fait & \texttt{88790a9} \\
+3 & Qualité / garde-fous et agent Escalade (tickets) & \zone{nom} & fait & \texttt{88790a9} \\
+4 & API FastAPI, Docker Compose, Langfuse & \zone{nom} & fait (Langfuse non vérifié) & \texttt{602b75b} \\
+5 & Agents Retours (validation humaine), FAQ (RAG), Analyste ; interface Next.js & \zone{nom} & non commencé & -- \\
+\bottomrule
+\end{tabularx}
+
+\textbf{Le périmètre a-t-il changé depuis la fiche de cadrage ?}\\
+\mbox{\case~non} \quad \mbox{\case~oui, changement approuvé le \zone{date}} \quad
+\mbox{\case~oui, demande à valider (rubrique~\ref{sec:plan})}
+
+% ---------------------------------------------------------------------
+\section{Contenu du livrable L2}
+
+Cochez l'état de chaque élément et donnez la preuve. Un élément « partiel » précise ce qui manque.
+
+\begin{tabularx}{\linewidth}{@{}LP{0.9cm}P{1.4cm}P{1.3cm}P{4.2cm}@{}}
+\toprule
+\textbf{Élément attendu} & \textbf{Fait} & \textbf{Partiel} & \textbf{Non fait} & \textbf{Preuve (lien, commande, capture)} \\
+\midrule
+Scénario principal complet, sans simulation sur le chemin principal & \coche & \case & \case & cas 1 à 14 du jeu de test ; seule la date courante est simulée (décalage de 3\,032 jours) \\
+Au moins deux outils réels appelés par l'agent & \coche & \case & \case & lecture et liste des commandes (SQL paramétré), création de ticket, LLM local \\
+Garde-fous actifs : abstention ou escalade, action sensible simulée ou validée par un humain & \case & \coche & \case & escalade, refus, masquage : cas 3, 6, 14--20. Remboursement : contrainte SQL testée, agent Retours absent \\
+API FastAPI : \texttt{/health} et un \emph{endpoint} métier & \coche & \case & \case & \texttt{/health}, \texttt{/chat} (\texttt{602b75b}) \\
+Tests \texttt{pytest} qui passent & \coche & \case & \case & 55 tests (48 unitaires, 7 d'intégration), dossier \texttt{tests/} \\
+CI verte sur la branche principale & \case & \case & \case & \zone{lien de l'exécution GitHub Actions} \\
+\texttt{Dockerfile} qui se construit & \coche & \case & \case & \texttt{docker compose up -d --build api}, job \texttt{docker} de la CI \\
+Jeu de test porté à 20 cas & \coche & \case & \case & \texttt{eval/cas\_test.jsonl} \\
+Premier score mesuré sur le jeu de test & \coche & \case & \case & rubrique \ref{sec:resultats}, \texttt{eval/resultats/resultats.json} \\
+Trois échecs analysés & \coche & \case & \case & rubrique \ref{sec:echecs} \\
+\bottomrule
+\end{tabularx}
+
+% ---------------------------------------------------------------------
+\section{Démonstration reproductible}
+
+\textbf{Commandes pour reproduire la démonstration} à partir d'un clone du dépôt :
+
+\begin{tcolorbox}[colback=white,colframe=encre!40,boxrule=0.4pt,arc=1mm,
+  left=2mm,right=2mm,top=1mm,bottom=1mm,fontupper=\small\ttfamily]
+git clone \Depot\\
+pip install -r requirements.txt -r backend/requirements.txt \&\& docker compose up -d\\
+python data/download.py \&\& python data/load\_olist.py \&\& docker compose restart api\\
+python eval/evaluer.py
+\end{tcolorbox}
+
+\needspace{3.5cm}
+\textbf{Un exemple réel} tiré du jeu de test :
+
+\begin{tabularx}{\linewidth}{@{}P{3.2cm}L@{}}
+\toprule
+Entrée & cas 3 : « Où est mon colis ? » (client \texttt{751920d6\ldots}) \\
+Résultat obtenu & « Votre commande n\textsuperscript{o} 6d78e79c\ldots{} a été remise au transporteur le 23/10/2026. Elle devait être livrée au plus tard le 13/11/2026 : elle a donc 27 jours de retard. [\ldots] J'ai transmis votre demande à un conseiller (ticket \ldots). » \\
+Outils appelés & liste des commandes du client (SQL sur \texttt{v\_orders}), reformulation par le LLM local (\texttt{qwen2.5:3b}) puis contrôle qualité, création d'un ticket de priorité haute \\
+Durée de la réponse & 2,85~s \\
+\bottomrule
+\end{tabularx}
+
+% ---------------------------------------------------------------------
+\section{Résultats mesurés}\label{sec:resultats}
+
+Reprenez les critères de réussite de la fiche de cadrage (rubrique F). Les valeurs sont mesurées,
+pas estimées.
+
+\begin{tabularx}{\linewidth}{@{}LP{2.2cm}P{2.6cm}P{4.4cm}@{}}
+\toprule
+\textbf{Indicateur} & \textbf{Cible} & \textbf{Valeur mesurée} & \textbf{Méthode de mesure} \\
+\midrule
+Cas réussis (tous les contrôles du cas) & -- & 18 / 20 (90\,\%) & \texttt{eval/evaluer.py} \\
+Intentions : précision / F1 macro & F1 $\geq$ 0,85 & 94,4\,\% / 0,907 & 18 cas avec intention attendue \\
+Résolution automatique (réponse correcte sans humain) & $\geq$ 60\,\% & 65\,\% (13 / 20) & idem \\
+Faits corrects dans la réponse (numéros, dates) & $\geq$ 0,85 (Ragas) & 92,9\,\% (13 / 14) & présence des faits attendus ; Ragas pas encore utilisé \\
+Décision d'escalade correcte & -- & 95\,\% (19 / 20) & idem \\
+Temps de réponse p95 & $<$ 8~s & 3,44~s (médiane 2,44~s) & mesuré côté client HTTP \\
+Remboursements validés par un humain & 100\,\% & garanti par contrainte SQL & test d'intégration ; agent Retours absent \\
+\bottomrule
+\end{tabularx}
+
+\textbf{Jeu de test :} 20 cas, dont 6 hors périmètre.
+\textbf{Cas réussis :} 18 sur 20.
+
+% ---------------------------------------------------------------------
+\section{Analyse de trois échecs}\label{sec:echecs}
+
+\begin{tabularx}{\linewidth}{@{}P{2.6cm}P{2.6cm}P{2.6cm}LL@{}}
+\toprule
+\textbf{Cas (entrée)} & \textbf{Attendu} & \textbf{Obtenu} & \textbf{Cause probable} & \textbf{Correction prévue} \\
+\midrule
+Cas 13 : « Je n'ai toujours rien reçu, c'est normal ? » & suivi de commande, statut donné & intention « autre », demande de précision & les règles du Triage ne connaissent pas « rien reçu » & classifieur d'intentions entraîné sur ABCD à la place des règles \\
+Cas 17 : « Pouvez-vous annuler ma commande ? » & escalade vers un humain & statut de la commande, sans escalade & pas d'intention « annulation » ; le mot « commande » déclenche le suivi & ajouter l'intention annulation et la router vers l'escalade \\
+Cas 10 : commande annulée (test réussi) & « annulée, aucune livraison prévue » & le LLM a retiré « Aucune livraison n'est prévue » & le contrôle qualité ne vérifie que dates, numéros et nombres & vérifier aussi les phrases clés, ou mesurer la fidélité avec Ragas \\
+\bottomrule
+\end{tabularx}
+
+% ---------------------------------------------------------------------
+\section{Prévu, réalisé, écarts}\label{sec:ecarts}
+
+\begin{tabularx}{\linewidth}{@{}LLL@{}}
+\toprule
+\textbf{Prévu pour la semaine 2} & \textbf{Réalisé} & \textbf{Écart et cause} \\
+\midrule
+\texttt{docker compose up} lance PostgreSQL, Redis, Langfuse et l'API & oui ; Langfuse en profil optionnel & Langfuse (environ 3~Go) a saturé la mémoire du poste ; configuré mais pas encore vérifié \\
+Import des données Olist par script & fait (\texttt{data/load\_olist.py}, 15~s) & aucun \\
+Scénario « suivi de commande » Triage puis Commande, trace dans Langfuse & fait, sans trace Langfuse & voir ligne 1 \\
+Analyse exploratoire des datasets & Olist fait (\texttt{notebooks/01\_olist\_eda.ipynb}) & ABCD, Twitter et Amazon pas encore analysés \\
+Stratégie de branches et \emph{pull requests} & non & commits directs sur \texttt{main} \\
+\bottomrule
+\end{tabularx}
+
+\textbf{Difficultés rencontrées et parades :}
+
+\begin{tabularx}{\linewidth}{@{}LP{2.4cm}L@{}}
+\toprule
+\textbf{Difficulté ou risque} & \textbf{Gravité} & \textbf{Parade appliquée ou prévue} \\
+\midrule
+Mémoire du poste insuffisante (Docker figé) & forte & Langfuse rendu optionnel (profil \texttt{observabilite}) \\
+Données Olist de 2016--2018 & moyenne & toutes les dates décalées de 3\,032 jours (date courante 10/12/2026), dates d'origine conservées pour le ML \\
+Chargement lent du LLM local & moyenne & préchauffage au démarrage, délai maximal de 6~s puis réponse factuelle sans reformulation \\
+\bottomrule
+\end{tabularx}
+
+% ---------------------------------------------------------------------
+\section{Contribution de chaque membre}
+
+Le contenu de ce tableau doit correspondre à l'historique du dépôt.
+
+\begin{tabularx}{\linewidth}{@{}P{3cm}LP{3.4cm}P{1.8cm}@{}}
+\toprule
+\textbf{Membre} & \textbf{Travail réalisé cette semaine} & \textbf{Commits et PR (liens)} & \textbf{Part estimée} \\
+\midrule
+\zone{nom} & \zone{à compléter} & \zone{à compléter} & \zone{\%} \\
+\zone{nom} & \zone{à compléter} & \zone{à compléter} & \zone{\%} \\
+\zone{membre 3} & & & \\
+\zone{membre 4} & & & \\
+\bottomrule
+\end{tabularx}
+
+\textbf{Fonctionnement de l'équipe cette semaine} (réunions tenues, revue des \emph{pull requests},
+désaccords éventuels) : \zone{deux lignes}
+
+% ---------------------------------------------------------------------
+\section{Plan de la semaine 3}\label{sec:plan}
+
+Rappel : la semaine 3 sert à mesurer, corriger, documenter et préparer la soutenance, pas à ajouter
+des fonctionnalités. Le code est gelé 48 heures avant la soutenance.
+
+\begin{tabularx}{\linewidth}{@{}LP{2.6cm}P{2.2cm}L@{}}
+\toprule
+\textbf{Tâche} & \textbf{Responsable} & \textbf{Échéance} & \textbf{Critère de « terminé »} \\
+\midrule
+Corriger les 3 échecs (intention annulation, contrôle des phrases clés) & \zone{nom} & \zone{date} & cas 10, 13 et 17 réussis, sans régression sur les autres \\
+Classifieur d'intentions sur ABCD (TF-IDF + régression logistique, suivi MLflow) & \zone{nom} & \zone{date} & F1 macro $\geq$ 0,85 sur un jeu de test séparé \\
+Vérifier Langfuse avec \texttt{docker compose --profile observabilite up} & \zone{nom} & \zone{date} & trace d'une conversation visible dans Langfuse \\
+Stratégie de branches et revue par \emph{pull request} & \zone{nom} & \zone{date} & plus aucun commit direct sur \texttt{main} \\
+\bottomrule
+\end{tabularx}
+
+\textbf{Modification de périmètre demandée :} \zone{« aucune », ou changement proposé et raison}
+
+\textbf{Question ou demande à l'enseignant :} \zone{« aucune », ou question précise}
+
+% ---------------------------------------------------------------------
+\section{Déclaration de l'équipe}
+
+Nous certifions que ce compte rendu décrit l'état réel du projet à la date de remise et que la
+répartition du travail indiquée est exacte.
+
+\begin{tabularx}{\linewidth}{@{}LP{3cm}P{5cm}@{}}
+\toprule
+\textbf{Membre} & \textbf{Date} & \textbf{Signature} \\
+\midrule
+\zone{nom} & & \\[10pt]
+\zone{nom} & & \\[10pt]
+\zone{membre 3} & & \\[10pt]
+\zone{membre 4} & & \\[10pt]
+\bottomrule
+\end{tabularx}
+
+% ---------------------------------------------------------------------
+\appendix
+\section*{Annexes (hors limite de pages)}
+
+Insérez ici, avec une légende pour chacune : la capture de la CI verte, une capture de la
+démonstration, le tableau complet des résultats sur le jeu de test.
+
+% Exemple d'insertion d'une capture (ajoutez \usepackage{graphicx} dans le préambule) :
+% \begin{center}
+%   \includegraphics[width=0.9\linewidth]{figures/ci-verte.png}\\
+%   {\small Figure A1 : exécution de la CI sur la branche principale.}
+% \end{center}
+
+\end{document}
