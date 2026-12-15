@@ -3,7 +3,16 @@
 from __future__ import annotations
 
 import re
+import unicodedata
 from typing import Any
+
+
+def normaliser(texte: str) -> str:
+    """Minuscules, sans accents, espaces simples."""
+    texte = unicodedata.normalize("NFKD", texte.lower())
+    texte = "".join(c for c in texte if not unicodedata.combining(c))
+    return re.sub(r"\s+", " ", texte).strip()
+
 
 # --- Injections de prompt (texte déjà normalisé : minuscules, sans accents) ----
 MOTIFS_INJECTION = [
@@ -80,3 +89,23 @@ def verifier_fidelite(reference: str, candidat: str) -> list[str]:
         if inventes := cand[type_] - valeurs:
             problemes.append(f"{type_} inventés : {sorted(inventes)}")
     return problemes
+
+
+# --- Points clés ------------------------------------------------------------------
+# Informations sans date ni nombre que la reformulation ne doit pas perdre (cas 10 :
+# le LLM avait supprimé « Aucune livraison n'est prévue »). Le LLM peut répondre en
+# français, anglais ou portugais : on accepte les expressions des trois langues.
+POINTS_CLES = {
+    "annulation": ("annul", "cancel"),
+    "aucune livraison": ("aucune livraison", "pas de livraison", "ne sera pas livr", "ne sera donc pas livr",
+                         "ne pourra pas etre livr", "no delivery", "not be delivered", "won't be delivered",
+                         "nenhuma entrega", "nao sera entregue", "nao havera entrega", "sem entrega"),
+    "indisponibilite": ("indisponible", "unavailable", "out of stock", "not available", "indisponivel",
+                        "sem estoque"),
+    "retard": ("retard", "late", "delay", "atras"),
+}
+
+
+def points_manquants(texte: str, points: list[str]) -> list[str]:
+    norm = normaliser(texte)
+    return [p for p in points if not any(expr in norm for expr in POINTS_CLES[p])]

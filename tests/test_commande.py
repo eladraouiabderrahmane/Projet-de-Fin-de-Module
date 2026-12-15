@@ -1,6 +1,7 @@
 from datetime import date, datetime
 
-from agents.commande import faire_agent_commande, rediger_statut
+from agents.commande import faire_agent_commande, points_cles, rediger_statut
+from agents.guardrails import points_manquants
 from tests.conftest import AUJOURD_HUI, AUTRE_CLIENT, CLIENT, FakeOrders, commande
 
 
@@ -66,3 +67,12 @@ def test_petit_retard_escalade_seulement_si_client_mecontent():
     agent = faire_agent_commande(FakeOrders({CLIENT: [commande(delay_days=2)]}))
     assert not agent({"customer_unique_id": CLIENT, "sentiment": "neutre"}).get("needs_escalation")
     assert agent({"customer_unique_id": CLIENT, "sentiment": "negatif"})["needs_escalation"] is True
+
+
+def test_la_reponse_factuelle_contient_ses_points_cles():
+    for c in (commande(status="canceled", delay_days=None, carrier=None),
+              commande(status="unavailable", delay_days=None, carrier=None),
+              commande(delay_days=3, estimated=date(2026, 12, 7)),
+              commande(status="delivered", delay_days=2, delivered=datetime(2026, 12, 9))):
+        assert points_cles(c)
+        assert points_manquants(rediger_statut(c, AUJOURD_HUI), points_cles(c)) == []

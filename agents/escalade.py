@@ -9,6 +9,7 @@ from agents.state import SupportState
 
 RAISONS = {
     "demande_humain": "Le client demande à parler à un conseiller",
+    "annulation": "Demande d'annulation de commande (action réservée à un conseiller)",
     "retour_remboursement": "Demande de retour / remboursement (agent Retours pas encore disponible)",
     "question_produit": "Question produit (agent FAQ pas encore disponible)",
 }

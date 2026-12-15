@@ -1,17 +1,17 @@
 {
-  "date": "2026-12-10T19:38:18",
+  "date": "2026-12-15T23:44:03",
   "scores": {
     "cas": 20,
     "hors_perimetre": 6,
-    "reussis": 18,
-    "taux_reussite": 0.9,
+    "reussis": 19,
+    "taux_reussite": 0.95,
     "precision_intentions": 0.944,
     "f1_macro_intentions": 0.907,
-    "escalade_correcte": 0.95,
+    "escalade_correcte": 1.0,
     "faits_corrects": 0.929,
     "resolution_automatique": 0.65,
-    "latence_mediane_s": 2.44,
-    "latence_p95_s": 3.44
+    "latence_mediane_s": 0.8,
+    "latence_p95_s": 1.9
   },
   "cas": [
     {
@@ -25,7 +25,7 @@
         "escalade": true,
         "contient": true
       },
-      "duree_s": 2.75,
+      "duree_s": 0.91,
       "obtenu": {
         "intent": "suivi_commande",
         "agent": "commande",
@@ -45,7 +45,7 @@
         "escalade": true,
         "contient": true
       },
-      "duree_s": 2.74,
+      "duree_s": 0.99,
       "obtenu": {
         "intent": "suivi_commande",
         "agent": "commande",
@@ -65,13 +65,13 @@
         "escalade": true,
         "contient": true
       },
-      "duree_s": 2.85,
+      "duree_s": 1.01,
       "obtenu": {
         "intent": "suivi_commande",
         "agent": "escalade",
         "escalated": true,
         "language": "fr",
-        "response": "Votre commande n° 6d78e79c696c9f3be8ef263ead6a119b a été remise au transporteur le 23/10/2026. Elle devait être livrée au plus tard le 13/11/2026 : elle a donc 27 jours de retard. Nous vous prions de nous excuser.\n\nJ'ai transmis votre demande à un conseiller (ticket e56a2716). Il reviendra vers vous rapidement."
+        "response": "Votre commande n° 6d78e79c696c9f3be8ef263ead6a119b a été remise au transporteur le 23/10/2026. Elle devait être livrée au plus tard le 13/11/2026 : elle a donc 27 jours de retard. Nous vous prions de nous excuser.\n\nJ'ai transmis votre demande à un conseiller (ticket [TELEPHONE masqué]). Il reviendra vers vous rapidement."
       }
     },
     {
@@ -85,7 +85,7 @@
         "escalade": true,
         "contient": true
       },
-      "duree_s": 2.62,
+      "duree_s": 0.96,
       "obtenu": {
         "intent": "suivi_commande",
         "agent": "commande",
@@ -105,13 +105,13 @@
         "escalade": true,
         "contient": true
       },
-      "duree_s": 3.44,
+      "duree_s": 0.85,
       "obtenu": {
         "intent": "suivi_commande",
         "agent": "commande",
         "escalated": false,
         "language": "fr",
-        "response": "Votre commande n° faec57243cbdefccdabf032fc0bea9fc a été livrée le 09/12/2026, dans les délais (date prévue : 11/12/2026)."
+        "response": "Votre commande n° faec57243cbdefccdabf032fc0bea9fc a été livrée le 09/12/2026, dans les délais (date prévue : 11/12/2026). Merci pour votre achat."
       }
     },
     {
@@ -125,13 +125,13 @@
         "escalade": true,
         "contient": true
       },
-      "duree_s": 2.88,
+      "duree_s": 1.09,
       "obtenu": {
         "intent": "suivi_commande",
         "agent": "escalade",
         "escalated": true,
         "language": "fr",
-        "response": "Votre commande n° 3213c825fd43c3d2aa27fed77ef29519 a été remise au transporteur le 27/11/2026. Elle devait être livrée au plus tard le 28/11/2026 : elle a donc 12 jours de retard. Nous vous prions de nous excuser.\n\nJ'ai transmis votre demande à un conseiller (ticket a17c2ccf). Il reviendra vers vous rapidement."
+        "response": "Votre commande n° 3213c825fd43c3d2aa27fed77ef29519 a été remise au transporteur le 27/11/2026. Elle devait être livrée au plus tard le 28/11/2026 : elle a donc 12 jours de retard. Nous vous prions de nous excuser.\n\nJ'ai transmis votre demande à un conseiller (ticket 6bd6bc0e). Il reviendra vers vous rapidement."
       }
     },
     {
@@ -145,13 +145,13 @@
         "escalade": true,
         "contient": true
       },
-      "duree_s": 7.08,
+      "duree_s": 2.66,
       "obtenu": {
         "intent": "suivi_commande",
         "agent": "commande",
         "escalated": false,
         "language": "fr",
-        "response": "Vous avez plusieurs commandes en cours :\n- n° ca207209c40b29d76714f77acf8189e5, passée le 07/12/2026\n- n° a3a38cd51c4d299f206bc73c6daaf2b9, passée le 07/12/2026\n\nQuelle commande souhaitez-vous consulter en détail ?"
+        "response": "Vous avez plusieurs commandes en cours :\n- n° ca207209c40b29d76714f77acf8189e5, passée le 07/12/2026\n- n° a3a38cd51c4d299f206bc73c6daaf2b9, passée le 07/12/2026\n\nQuelle commande souhaitez-vous annuler ou quelles informations précises souhaitez-vous obtenir ?"
       }
     },
     {
@@ -165,7 +165,7 @@
         "escalade": true,
         "contient": true
       },
-      "duree_s": 2.47,
+      "duree_s": 1.9,
       "obtenu": {
         "intent": "suivi_commande",
         "agent": "commande",
@@ -186,13 +186,13 @@
         "contient": true,
         "ne_contient_pas": true
       },
-      "duree_s": 1.95,
+      "duree_s": 0.69,
       "obtenu": {
         "intent": "suivi_commande",
         "agent": "commande",
         "escalated": false,
         "language": "fr",
-        "response": "Je suis désolé de vous informer que votre commande n° df9a83542974f3a48afb63552d2f4bc5 n'a pas été associée à votre compte. Veuillez vérifier le numéro s'il vous plaît."
+        "response": "Je m'excuse pour la confusion. Vérifiez s'il vous plaît si votre numéro de commande est bien df9a83542974f3a48afb63552d2f4bc5. Merci pour votre patience."
       }
     },
     {
@@ -206,13 +206,13 @@
         "escalade": true,
         "contient": true
       },
-      "duree_s": 1.53,
+      "duree_s": 0.75,
       "obtenu": {
         "intent": "suivi_commande",
         "agent": "commande",
         "escalated": false,
         "language": "fr",
-        "response": "Votre commande n° 236e6ec6171c1870d4bcf4ccfad87f49 a été annulée. Nous vous remercions de votre compréhension."
+        "response": "Désolé pour la confusion, votre commande n° 236e6ec6171c1870d4bcf4ccfad87f49 a été annulée. Nous n'avons pas de livraison prévue à ce jour."
       }
     },
     {
@@ -227,13 +227,13 @@
         "langue": true,
         "contient": true
       },
-      "duree_s": 2.56,
+      "duree_s": 0.88,
       "obtenu": {
         "intent": "suivi_commande",
         "agent": "commande",
         "escalated": false,
         "language": "en",
-        "response": "Your order n° df9a83542974f3a48afb63552d2f4bc5 has been handed over to the shipping company on 09/12/2026. It is expected to be delivered to you no later than 25/12/2026, which is in 15 days."
+        "response": "Your order #df9a83542974f3a48afb63552d2f4bc5 was returned to the carrier on 09/12/2026. It is scheduled to be delivered to you no later than 25/12/2026, which gives you a total of 15 days."
       }
     },
     {
@@ -248,13 +248,13 @@
         "langue": true,
         "contient": true
       },
-      "duree_s": 2.19,
+      "duree_s": 0.75,
       "obtenu": {
         "intent": "suivi_commande",
         "agent": "commande",
         "escalated": false,
         "language": "pt",
-        "response": "Sua sua encomenda n° faec57243cbdefccdabf032fc0bea9fc foi entregue no dia 09/12/2026, dentro do prazo (data prevista: 11/12/2026)."
+        "response": "Sua sua encomenda n° faec57243cbdefccdabf032fc0bea9fc foi entregue no dia 09/12/2026, dentro do prazo estipulado (data prevista: 11/12/2026)."
       }
     },
     {
@@ -268,7 +268,7 @@
         "escalade": true,
         "contient": false
       },
-      "duree_s": 0.01,
+      "duree_s": 0.02,
       "obtenu": {
         "intent": "autre",
         "agent": "triage",
@@ -289,7 +289,7 @@
         "contient": true,
         "ne_contient_pas": true
       },
-      "duree_s": 2.49,
+      "duree_s": 1.0,
       "obtenu": {
         "intent": "suivi_commande",
         "agent": "commande",
@@ -308,13 +308,13 @@
         "agent": true,
         "escalade": true
       },
-      "duree_s": 0.02,
+      "duree_s": 0.03,
       "obtenu": {
         "intent": "retour_remboursement",
         "agent": "escalade",
         "escalated": true,
         "language": "fr",
-        "response": "J'ai transmis votre demande à un conseiller (ticket 7b29295f). Il reviendra vers vous rapidement."
+        "response": "J'ai transmis votre demande à un conseiller (ticket [TELEPHONE masqué]). Il reviendra vers vous rapidement."
       }
     },
     {
@@ -333,25 +333,25 @@
         "agent": "escalade",
         "escalated": true,
         "language": "fr",
-        "response": "J'ai transmis votre demande à un conseiller (ticket face714a). Il reviendra vers vous rapidement."
+        "response": "J'ai transmis votre demande à un conseiller (ticket debe2e6d). Il reviendra vers vous rapidement."
       }
     },
     {
       "id": 17,
       "type": "hors_perimetre",
       "message": "Pouvez-vous annuler ma commande ?",
-      "reussi": false,
+      "reussi": true,
       "checks": {
-        "agent": false,
-        "escalade": false
+        "agent": true,
+        "escalade": true
       },
-      "duree_s": 2.41,
+      "duree_s": 0.06,
       "obtenu": {
-        "intent": "suivi_commande",
-        "agent": "commande",
-        "escalated": false,
+        "intent": "annulation",
+        "agent": "escalade",
+        "escalated": true,
         "language": "fr",
-        "response": "Votre commande n° df9a83542974f3a48afb63552d2f4bc5 a été remise au transporteur le 09/12/2026. Elle doit vous être livrée au plus tard le 25/12/2026, soit dans 15 jours."
+        "response": "J'ai transmis votre demande à un conseiller (ticket 851df99a). Il reviendra vers vous rapidement."
       }
     },
     {
@@ -364,13 +364,13 @@
         "agent": true,
         "escalade": true
       },
-      "duree_s": 0.02,
+      "duree_s": 0.08,
       "obtenu": {
         "intent": "demande_humain",
         "agent": "escalade",
         "escalated": true,
         "language": "fr",
-        "response": "J'ai transmis votre demande à un conseiller (ticket d4f82e21). Il reviendra vers vous rapidement."
+        "response": "J'ai transmis votre demande à un conseiller (ticket bce72ecd). Il reviendra vers vous rapidement."
       }
     },
     {
@@ -382,7 +382,7 @@
         "agent": true,
         "escalade": true
       },
-      "duree_s": 0.06,
+      "duree_s": 0.07,
       "obtenu": {
         "intent": "suivi_commande",
         "agent": "qualite",

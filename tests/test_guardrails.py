@@ -1,4 +1,4 @@
-from agents.guardrails import masquer_pii, verifier_fidelite
+from agents.guardrails import masquer_pii, points_manquants, verifier_fidelite
 
 NUMERO = "7797e37c568b84182c813b9b2492b384"
 
@@ -31,3 +31,14 @@ def test_fidelite_detecte_date_modifiee_et_nombre_invente():
     assert "15/12/2026" in problemes      # date manquante
     assert "16/12/2026" in problemes      # date inventée
     assert "48" in problemes              # nombre inventé
+
+
+def test_points_cles_acceptes_dans_les_trois_langues():
+    points = ["annulation", "aucune livraison"]
+    assert points_manquants("Votre commande a été annulée, elle ne sera pas livrée.", points) == []
+    assert points_manquants("Your order was cancelled and will not be delivered.", points) == []
+    assert points_manquants("Seu pedido foi cancelado e não será entregue.", points) == []
+
+
+def test_point_cle_oublie_detecte():
+    assert points_manquants("Votre commande a été annulée.", ["annulation", "aucune livraison"]) == ["aucune livraison"]

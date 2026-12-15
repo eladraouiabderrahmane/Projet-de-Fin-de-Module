@@ -26,7 +26,8 @@ from agents.triage import triage
 def router_triage(state: SupportState) -> str:
     if state.get("injection"):
         return "bloquer"
-    if state.get("urgency") == "critique" or state.get("intent") == "demande_humain":
+    # une annulation modifie la commande : action réservée à un conseiller
+    if state.get("urgency") == "critique" or state.get("intent") in ("demande_humain", "annulation"):
         return "escalade"
     if state.get("intent") == "suivi_commande":
         return "commande"
