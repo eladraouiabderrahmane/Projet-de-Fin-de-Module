@@ -1,0 +1,89 @@
+# Répartition du travail et suivi des tâches
+
+Suite du projet à partir du 15/12/2026, d'après le cahier des charges
+(`docs/cahier de charge.docx`) et l'état des lieux
+(`docs/avancement-vs-cahier-des-charges.md`).
+
+## Principe de la répartition
+
+Chaque membre a un modèle de machine learning, au moins un agent IA et un écran
+de l'interface.
+
+| Membre | Modèle (data science) | Agent IA / LLM | Écran (Next.js) |
+|---|---|---|---|
+| Koukham Anas | Prédiction du retard de livraison | Agent Analyste, Langfuse | Espace manager « Analyse » |
+| Azridou Mosàb | Embeddings du RAG (ChromaDB), Ragas | Agents Retours et Produit / FAQ | Espace support |
+| El Adraoui Abderrahmane | Classifieur d'intentions, segmentation clients | Triage avec le classifieur, orchestrateur | Chat client |
+
+## Décision : ChromaDB
+
+Demande de l'enseignant : utiliser une base orientée IA comme ChromaDB.
+
+- **ChromaDB** remplace pgvector pour la recherche sémantique : avis et produits
+  Amazon, règles de retour et FAQ, exemples d'intentions ABCD.
+- **PostgreSQL** reste la source de vérité pour les commandes, clients, tickets et
+  remboursements. Le statut d'une commande doit être exact, pas « proche ».
+
+## Règles de travail
+
+1. Une branche par tâche.
+2. Avant chaque commit : tests (`python -m pytest`), plus la vérification propre à
+   la tâche, notée dans le journal ci-dessous.
+3. Fusion dans `main` seulement quand les tests passent.
+4. Chaque membre ajoute ses cas dans `eval/cas_test.jsonl` et écrit sa partie du
+   compte rendu.
+
+## Plan des commits
+
+État : `à faire`, `en cours`, `fait` (avec l'identifiant du commit).
+
+### Phase 1 : fondations et premiers modèles
+
+| # | Auteur | Branche | Commit | État |
+|---|---|---|---|---|
+| 1 | Abderrahmane | `docs/plan-s3` | Plan de travail et répartition des tâches | fait |
+| 2 | Abderrahmane | `ml/mlflow` | Serveur MLflow dans Docker Compose | à faire |
+| 3 | Mosàb | `fix/cas-10-17` | Correction des cas 10 et 17 : annulation et phrases clés | à faire |
+| 4 | Mosàb | `rag/chromadb` | ChromaDB à la place de pgvector | à faire |
+| 5 | Anas | `data/suivi-colis` | Simulation du suivi des colis (graine fixe) | à faire |
+| 6 | Abderrahmane | `ml/intentions` | Préparation des données ABCD pour les intentions | à faire |
+| 7 | Abderrahmane | `ml/intentions` | Classifieur d'intentions : TF-IDF + régression logistique | à faire |
+| 8 | Abderrahmane | `ml/intentions` | Classifieur d'intentions : DistilBERT | à faire |
+| 9 | Abderrahmane | `ml/intentions` | Comparaison avec le LLM en zero-shot et few-shot | à faire |
+| 10 | Anas | `ml/retard` | Prédiction du retard : préparation des variables | à faire |
+| 11 | Anas | `ml/retard` | Prédiction du retard : comparaison des modèles | à faire |
+| 12 | Mosàb | `agents/retours` | Règles de retour simulées et agent Retours | à faire |
+
+### Phase 2 : RAG, segmentation, agent Analyste
+
+| # | Auteur | Branche | Commit | État |
+|---|---|---|---|---|
+| 13 | Mosàb | `rag/indexation` | Indexation des avis Amazon et des règles dans ChromaDB | à faire |
+| 14 | Mosàb | `agents/faq` | Agent Produit / FAQ avec sources citées | à faire |
+| 15 | Mosàb | `eval/ragas` | Évaluation du RAG avec Ragas | à faire |
+| 16 | Abderrahmane | `ml/segmentation` | Segmentation clients : K-Means et hiérarchique | à faire |
+| 17 | Abderrahmane | `agents/triage-ml` | Classifieur intégré au Triage (règles en secours) | à faire |
+| 18 | Anas | `agents/analyste` | Agent Analyste avec outils prédéfinis | à faire |
+| 19 | Anas | `agents/commande-prediction` | Date de livraison prédite dans l'agent Commande | à faire |
+| 20 | Anas | `obs/langfuse` | Vérification de Langfuse et traces des agents | à faire |
+
+### Phase 3 : orchestration et interface
+
+| # | Auteur | Branche | Commit | État |
+|---|---|---|---|---|
+| 21 | Abderrahmane | `agents/orchestrateur` | Orchestrateur multi-agents (5 appels max) | à faire |
+| 22 | Anas | `api/roles` | Authentification par rôle | à faire |
+| 23 | Anas | `front/squelette` | Interface Next.js : squelette et connexion | à faire |
+| 24 | Anas | `infra/compose` | Redis et Ollama dans Docker Compose | à faire |
+| 25 | Abderrahmane | `front/chat` | Interface client : chat | à faire |
+| 26 | Mosàb | `front/support` | Espace support : tickets et remboursements | à faire |
+| 27 | Anas | `front/analyse` | Espace manager : Analyse | à faire |
+| 28 | Mosàb | `eval/cas` | Cas de test retours, FAQ et analyse | à faire |
+| 29 | Abderrahmane | `eval/final` | Évaluation complète et résultats | à faire |
+| 30 | Mosàb | `docs/architecture` | Mise à jour de l'architecture | à faire |
+
+## Journal des vérifications
+
+| Date | # | Vérification | Résultat |
+|---|---|---|---|
+| 15/12/2026 | 1 | Relecture du plan, aucun code modifié | ok |
