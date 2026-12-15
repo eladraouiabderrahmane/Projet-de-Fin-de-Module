@@ -1,0 +1,10 @@
+# Entraînement des modèles (classifieur d'intentions, segmentation, prédiction du retard)
+mlflow>=3.0
+scikit-learn>=1.5
+pandas>=2.2
+numpy>=2.0
+joblib>=1.4
+psycopg[binary]>=3.2
+# DistilBERT (GPU conseillé : https://pytorch.org/get-started/locally/)
+torch>=2.4
+transformers>=4.45

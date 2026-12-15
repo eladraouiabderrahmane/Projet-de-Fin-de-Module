@@ -3,6 +3,7 @@ name: support-multi-agents
 # Lancement :
 #   docker compose up -d                            -> postgres, redis, api
 #   docker compose --profile observabilite up -d    -> + Langfuse (http://localhost:3000)
+#   docker compose --profile ml up -d               -> + MLflow (http://localhost:5001)
 # Langfuse (ClickHouse, MinIO...) demande environ 3 Go de RAM : il est optionnel.
 # Si Langfuse est lancé après l'API : docker compose restart api
 # Les valeurs par défaut conviennent au développement local ; les surcharger dans .env.
@@ -103,6 +104,22 @@ services:
       - "host.docker.internal:host-gateway"
     depends_on:
       postgres: { condition: service_healthy }
+    restart: unless-stopped
+
+  # ------------------------------------------------------------------ MLflow
+  mlflow:
+    profiles: ["ml"]
+    image: ghcr.io/mlflow/mlflow:v3.18.1
+    container_name: support-mlflow
+    command: >
+      mlflow server --host 0.0.0.0 --port 5000
+      --backend-store-uri sqlite:////mlflow/mlflow.db
+      --artifacts-destination /mlflow/artifacts
+    ports:
+      # 5001 côté machine : le port 5000 est souvent déjà pris sous Windows
+      - "${MLFLOW_PORT:-5001}:5000"
+    volumes:
+      - mlflow_data:/mlflow
     restart: unless-stopped
 
   # ------------------------------------------------------------------ Langfuse
@@ -211,6 +228,7 @@ services:
 volumes:
   postgres_data:
   redis_data:
+  mlflow_data:
   langfuse_postgres_data:
   langfuse_redis_data:
   langfuse_clickhouse_data:

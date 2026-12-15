@@ -41,8 +41,8 @@ Demande de l'enseignant : utiliser une base orientée IA comme ChromaDB.
 
 | # | Auteur | Branche | Commit | État |
 |---|---|---|---|---|
-| 1 | Abderrahmane | `docs/plan-s3` | Plan de travail et répartition des tâches | fait |
-| 2 | Abderrahmane | `ml/mlflow` | Serveur MLflow dans Docker Compose | à faire |
+| 1 | Abderrahmane | `docs/plan-s3` | Plan de travail et répartition des tâches | fait (`9f48139`) |
+| 2 | Abderrahmane | `ml/mlflow` | Serveur MLflow dans Docker Compose | fait |
 | 3 | Mosàb | `fix/cas-10-17` | Correction des cas 10 et 17 : annulation et phrases clés | à faire |
 | 4 | Mosàb | `rag/chromadb` | ChromaDB à la place de pgvector | à faire |
 | 5 | Anas | `data/suivi-colis` | Simulation du suivi des colis (graine fixe) | à faire |
@@ -87,3 +87,4 @@ Demande de l'enseignant : utiliser une base orientée IA comme ChromaDB.
 | Date | # | Vérification | Résultat |
 |---|---|---|---|
 | 15/12/2026 | 1 | Relecture du plan, aucun code modifié | ok |
+| 15/12/2026 | 2 | Serveur MLflow lancé (profil `ml`, port 5001) : run avec paramètre, métrique et artefact enregistré puis relu ; même test serveur arrêté, repli sur `mlruns/` local ; 55 tests pytest | ok |
