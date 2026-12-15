@@ -35,6 +35,15 @@ docker compose restart api
 
 Interface : <http://localhost:3000> (compte `admin@example.com` / `admin12345` en local). Chaque réponse de `/chat` contient alors `trace_url`.
 
+### Suivi des expériences avec MLflow (optionnel)
+
+```bash
+pip install -r ml/requirements.txt
+docker compose --profile ml up -d    # interface : http://localhost:5001
+```
+
+Les scripts d'entraînement de `ml/` passent par `ml/suivi.py` : ils envoient leurs runs au serveur MLflow s'il tourne, sinon ils les enregistrent en local dans `mlruns/` (`mlflow ui --backend-store-uri sqlite:///mlruns/mlflow.db` pour les consulter).
+
 ## Fonctionnement
 
 ```
@@ -64,6 +73,7 @@ agents/      graphe LangGraph et agents (aucun accès direct à la base : interf
 backend/     API FastAPI, adaptateurs PostgreSQL, traçage Langfuse
 data/        téléchargement et import des données (données brutes non versionnées)
 db/          schéma SQL
+ml/          entraînement des modèles, suivi MLflow
 notebooks/   analyses exploratoires
 tests/       tests pytest
 docs/        architecture, fiches de suivi
