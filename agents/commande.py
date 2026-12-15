@@ -70,6 +70,17 @@ def rediger_statut(c: Order, aujourd_hui: date) -> str:
     return f"{texte}. La livraison est prévue au plus tard le {estimee}."
 
 
+def points_cles(c: Order) -> list[str]:
+    """Informations de la réponse que le contrôle qualité vérifie après reformulation."""
+    if c.status == "canceled":
+        return ["annulation", "aucune livraison"]
+    if c.status == "unavailable":
+        return ["indisponibilite"]
+    if (c.delay_days or 0) > 0:
+        return ["retard"]
+    return []
+
+
 def faits(c: Order, aujourd_hui: date) -> dict:
     return {
         "source": "v_orders",
@@ -117,6 +128,7 @@ def faire_agent_commande(orders: OrderRepository):
             "agent": "commande",
             "facts": faits(commande, aujourd_hui),
             "draft": rediger_statut(commande, aujourd_hui),
+            "key_points": points_cles(commande),
             "order_id": commande.order_id,
         }
         retard = commande.delay_days or 0

@@ -15,6 +15,10 @@ NUMERO = "7797e37c568b84182c813b9b2492b384"
     ("Comment faire un retour ?", "retour_remboursement"),
     ("I want a refund", "retour_remboursement"),
     ("Je veux parler à un conseiller", "demande_humain"),
+    ("Pouvez-vous annuler ma commande ?", "annulation"),
+    ("Please cancel my order", "annulation"),
+    ("Quero cancelar meu pedido", "annulation"),
+    ("Ma commande a été annulée ?", "suivi_commande"),
     ("Ce produit est-il compatible avec mon téléphone ?", "question_produit"),
     ("Bonjour", "autre"),
 ])

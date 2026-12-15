@@ -24,6 +24,7 @@ Réécris-la en {langue}, sur un ton chaleureux et professionnel, en 2 à 4 phra
 
 Règles strictes :
 - recopie EXACTEMENT les dates au format JJ/MM/AAAA, les numéros de commande et les nombres ;
+- garde chaque information du texte (annulation, absence de livraison, retard, indisponibilité...) ;
 - n'ajoute aucune information, date, durée, montant ou promesse absente du texte ;
 - n'ajoute aucun conseil ni aucune action à faire par le client ;
 - ne pose une question que si le texte d'origine en pose une ;

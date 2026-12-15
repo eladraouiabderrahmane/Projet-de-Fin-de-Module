@@ -8,19 +8,11 @@ remplacera detecter_intention() sans changer le reste du graphe.
 from __future__ import annotations
 
 import re
-import unicodedata
 
-from agents.guardrails import detecter_injection
+from agents.guardrails import detecter_injection, normaliser
 from agents.state import SupportState
 
 ORDER_ID = re.compile(r"\b[0-9a-f]{32}\b")
-
-
-def normaliser(texte: str) -> str:
-    """Minuscules, sans accents, espaces simples."""
-    texte = unicodedata.normalize("NFKD", texte.lower())
-    texte = "".join(c for c in texte if not unicodedata.combining(c))
-    return re.sub(r"\s+", " ", texte).strip()
 
 
 def _contient(texte: str, mots: tuple[str, ...]) -> bool:
@@ -30,6 +22,9 @@ def _contient(texte: str, mots: tuple[str, ...]) -> bool:
 # --- Intentions (ordre de priorité dans detecter_intention) ------------------
 MOTS_HUMAIN = ("conseiller", "un humain", "une personne", "parler a quelqu", "responsable",
                "human", "real person", "manager", "atendente", "falar com")
+# verbes seulement : « ma commande a été annulée ? » reste une question de suivi
+MOTS_ANNULATION = ("annuler", "annulez", "annulation", "cancel my", "cancel the", "cancel order", "cancel it",
+                   "cancelar", "cancelamento")
 MOTS_REMBOURSEMENT = ("rembours", "retourner", "renvoyer", "retour du produit", "faire un retour",
                       "echanger", "refund", "return the", "money back", "reembolso", "devolu", "devolver",
                       "trocar")
@@ -70,6 +65,8 @@ def detecter_langue(texte_norm: str) -> str:
 def detecter_intention(texte_norm: str, a_un_numero: bool) -> str:
     if _contient(texte_norm, MOTS_HUMAIN):
         return "demande_humain"
+    if _contient(texte_norm, MOTS_ANNULATION):
+        return "annulation"
     if _contient(texte_norm, MOTS_REMBOURSEMENT):
         return "retour_remboursement"
     if a_un_numero or _contient(texte_norm, MOTS_SUIVI):
