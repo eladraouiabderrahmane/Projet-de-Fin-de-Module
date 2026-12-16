@@ -1,7 +1,7 @@
 name: support-multi-agents
 
 # Lancement :
-#   docker compose up -d                            -> postgres, redis, api
+#   docker compose up -d                            -> postgres, chroma, redis, api
 #   docker compose --profile observabilite up -d    -> + Langfuse (http://localhost:3000)
 #   docker compose --profile ml up -d               -> + MLflow (http://localhost:5001)
 # Langfuse (ClickHouse, MinIO...) demande environ 3 Go de RAM : il est optionnel.
@@ -48,7 +48,7 @@ x-langfuse-depends: &langfuse-depends
 services:
   # ------------------------------------------------------------------ données
   postgres:
-    image: pgvector/pgvector:pg16
+    image: postgres:16
     container_name: support-postgres
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-support}
@@ -66,6 +66,17 @@ services:
       interval: 5s
       timeout: 5s
       retries: 10
+    restart: unless-stopped
+
+  # Base vectorielle : textes et embeddings pour les agents RAG (avis, règles, FAQ)
+  chroma:
+    image: chromadb/chroma:1.5.9
+    container_name: support-chroma
+    ports:
+      # 8001 côté machine : 8000 est pris par l'API
+      - "${CHROMA_PORT:-8001}:8000"
+    volumes:
+      - chroma_data:/data
     restart: unless-stopped
 
   redis:
@@ -94,6 +105,8 @@ services:
       LLM_ENABLED: ${LLM_ENABLED:-true}
       OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434}
       OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:3b}
+      CHROMA_URL: http://chroma:8000
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-bge-m3}
       LANGFUSE_PUBLIC_KEY: ${LANGFUSE_PUBLIC_KEY:-pk-lf-local-dev}
       LANGFUSE_SECRET_KEY: ${LANGFUSE_SECRET_KEY:-sk-lf-local-dev}
       LANGFUSE_BASE_URL: http://langfuse-web:3000
@@ -104,6 +117,7 @@ services:
       - "host.docker.internal:host-gateway"
     depends_on:
       postgres: { condition: service_healthy }
+      chroma: { condition: service_started }
     restart: unless-stopped
 
   # ------------------------------------------------------------------ MLflow
@@ -227,6 +241,7 @@ services:
 
 volumes:
   postgres_data:
+  chroma_data:
   redis_data:
   mlflow_data:
   langfuse_postgres_data:

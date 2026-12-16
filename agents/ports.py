@@ -1,7 +1,8 @@
 """Interfaces (ports) entre les agents et les données.
 
-Les agents n'accèdent jamais directement à la base : ils reçoivent des objets qui
-respectent ces interfaces. L'implémentation PostgreSQL est dans backend/repositories.py ;
+Les agents n'accèdent jamais directement aux bases : ils reçoivent des objets qui
+respectent ces interfaces. Implémentations : PostgreSQL dans backend/repositories.py,
+ChromaDB dans backend/base_connaissances.py ;
 un adaptateur Odoo pourra être ajouté plus tard sans toucher aux agents.
 """
 
@@ -43,3 +44,19 @@ class TicketRepository(Protocol):
     def create_ticket(self, *, conversation_id: str | None, order_id: str | None,
                       priority: str, reason: str) -> str:
         """Crée un ticket pour le support humain et renvoie son identifiant."""
+
+
+@dataclass(frozen=True)
+class Passage:
+    """Extrait retrouvé dans la base de connaissances (ChromaDB), avec sa source."""
+
+    id: str
+    texte: str
+    source: dict  # métadonnées : type de document, produit, note...
+    distance: float  # distance cosinus : plus elle est petite, plus le passage est proche
+
+
+class KnowledgeBase(Protocol):
+    def rechercher(self, collection: str, question: str, n: int = 5,
+                   filtre: dict | None = None) -> list[Passage]:
+        """Passages les plus proches de la question (recherche sémantique)."""

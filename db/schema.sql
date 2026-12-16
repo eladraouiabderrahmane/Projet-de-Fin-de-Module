@@ -9,9 +9,9 @@
 --     d'Olist change à chaque commande).
 --   * Les agents lisent les vues v_* (état à la date courante), jamais
 --     directement les tables Olist, qui contiennent aussi le « futur ».
+--   * Les textes pour la recherche sémantique (avis, règles, FAQ) et leurs
+--     embeddings sont dans ChromaDB (backend/base_connaissances.py), pas ici.
 -- =====================================================================
-
-CREATE EXTENSION IF NOT EXISTS vector;
 
 -- ---------------------------------------------------------------------
 -- Paramètres de simulation (date courante, décalage des dates)
