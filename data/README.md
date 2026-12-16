@@ -35,4 +35,22 @@ Le schéma est dans [`db/schema.sql`](../db/schema.sql). Les choix d'import vien
 
 Connexion : `localhost:5433`, base / utilisateur / mot de passe `support` (modifiable via `.env`, voir `.env.example`).
 
+## Suivi des colis (simulé)
+
+Olist ne donne que deux étapes réelles par commande : la remise au transporteur et la livraison.
+`python data/simuler_suivi.py` (à lancer après `load_olist.py`) remplit la table `shipment_events` :
+
+| Étape | Source | Lieu |
+|---|---|---|
+| `remis_transporteur` | Olist (`simulated = false`) | ville du vendeur |
+| `centre_tri` | simulée | capitale de l'État du vendeur |
+| `en_transit` | simulée | vers l'État du client |
+| `centre_distribution` | simulée | capitale de l'État du client |
+| `en_cours_livraison` | simulée, le jour de la livraison | ville du client |
+| `livre` | Olist (`simulated = false`) | ville du client |
+
+- Les étapes simulées sont placées entre les deux dates réelles ; un colis jamais livré s'arrête à `en_transit`.
+- Graine fixe (42, enregistrée dans `simulation_params`) : relancer le script donne exactement les mêmes événements.
+- La vue `v_shipment_events` masque les étapes postérieures à la date courante.
+- 23 commandes gardent leurs dates Olist incohérentes (livrées avant la remise au transporteur, signalées dans `orders.anomalies`) : elles n'ont pas d'étapes simulées.
 

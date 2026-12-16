@@ -5,6 +5,7 @@ rapides et déterministes.
 """
 
 import os
+from datetime import date
 
 import psycopg
 import pytest
@@ -90,3 +91,13 @@ def test_conversation_et_messages_enregistres(client, demo):
 def test_client_inconnu(client):
     assert client.post("/chat", json={"message": "Où est ma commande ?",
                                       "customer_unique_id": "0" * 32}).status_code == 404
+
+
+def test_suivi_du_colis_en_transit_sans_etape_future(client, demo):
+    from backend.repositories import PostgresOrderRepository
+
+    cas = demo["en transit, dans les temps"]
+    events = PostgresOrderRepository(client.app.state.pool).shipment_events(cas["order_id"])
+    assert events and events[0].event == "remis_transporteur"
+    assert all(e.event_at.date() <= date(2026, 12, 10) for e in events)
+    assert "livre" not in [e.event for e in events]

@@ -116,6 +116,23 @@ CREATE TABLE IF NOT EXISTS reviews (
 CREATE INDEX IF NOT EXISTS reviews_order_idx ON reviews (order_id);
 
 -- ---------------------------------------------------------------------
+-- Suivi des colis. Olist ne donne que la remise au transporteur et la
+-- livraison (simulated = false) ; les étapes intermédiaires sont simulées
+-- par data/simuler_suivi.py avec une graine fixe (simulated = true).
+-- ---------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS shipment_events (
+    order_id  text NOT NULL REFERENCES orders (order_id),
+    event     text NOT NULL CHECK (event IN ('remis_transporteur', 'centre_tri', 'en_transit',
+                                             'centre_distribution', 'en_cours_livraison', 'livre')),
+    event_at  timestamp NOT NULL,
+    city      text,
+    state     char(2),
+    simulated boolean NOT NULL,
+    PRIMARY KEY (order_id, event)
+);
+CREATE INDEX IF NOT EXISTS shipment_events_order_idx ON shipment_events (order_id, event_at);
+
+-- ---------------------------------------------------------------------
 -- Tables propres au support (horodatage réel : timestamptz, now())
 -- ---------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS conversations (
@@ -228,6 +245,12 @@ SELECT r.*
 FROM reviews r
 JOIN v_orders o USING (order_id)
 WHERE r.created_at <= support_now();
+
+DROP VIEW IF EXISTS v_shipment_events CASCADE;
+CREATE VIEW v_shipment_events AS
+SELECT e.*
+FROM shipment_events e
+WHERE e.event_at <= support_now();
 
 -- Dates d'origine (2016–2018) pour le modèle de prédiction du retard :
 -- le décalage déplace la saisonnalité, il faut donc les vraies dates.

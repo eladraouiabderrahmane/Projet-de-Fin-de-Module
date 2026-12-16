@@ -29,6 +29,17 @@ class Order:
     is_stuck: bool | None
 
 
+@dataclass(frozen=True)
+class ShipmentEvent:
+    """Étape du suivi d'un colis (vue v_shipment_events)."""
+
+    event: str  # remis_transporteur, centre_tri, en_transit, centre_distribution, en_cours_livraison, livre
+    event_at: datetime
+    city: str | None
+    state: str | None
+    simulated: bool  # étape simulée par data/simuler_suivi.py (pas une donnée Olist)
+
+
 class OrderRepository(Protocol):
     def today(self) -> date:
         """Date courante du support (simulée)."""
@@ -38,6 +49,10 @@ class OrderRepository(Protocol):
 
     def list_orders(self, customer_unique_id: str, limit: int = 5) -> list[Order]:
         """Commandes du client, de la plus récente à la plus ancienne."""
+
+    def shipment_events(self, order_id: str) -> list[ShipmentEvent]:
+        """Étapes du suivi visibles à la date courante, de la plus ancienne à la plus récente.
+        À n'appeler qu'avec une commande déjà vérifiée comme appartenant au client."""
 
 
 class TicketRepository(Protocol):
