@@ -13,6 +13,7 @@ pip install -r requirements.txt -r backend/requirements.txt
 docker compose up -d                 # PostgreSQL (5433), ChromaDB (8001), Redis (6379), API (8000)
 python data/download.py              # ~1,2 Go, une seule fois
 python data/load_olist.py            # import dans PostgreSQL (~15 s)
+python data/simuler_suivi.py         # étapes simulées du suivi des colis (~15 s)
 docker compose restart api
 ```
 

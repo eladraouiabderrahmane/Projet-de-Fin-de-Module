@@ -22,8 +22,9 @@ def commande(order_id: str = "a" * 32, status: str = "shipped", delay_days: int 
 
 
 class FakeOrders:
-    def __init__(self, commandes_par_client: dict[str, list[Order]]):
+    def __init__(self, commandes_par_client: dict[str, list[Order]], suivi: dict | None = None):
         self.data = commandes_par_client
+        self.suivi = suivi or {}
 
     def today(self) -> date:
         return AUJOURD_HUI
@@ -33,6 +34,9 @@ class FakeOrders:
 
     def list_orders(self, customer_unique_id, limit=5):
         return sorted(self.data.get(customer_unique_id, []), key=lambda c: c.purchased_at, reverse=True)[:limit]
+
+    def shipment_events(self, order_id):
+        return self.suivi.get(order_id, [])
 
 
 class FakeTickets:

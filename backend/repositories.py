@@ -11,7 +11,7 @@ from datetime import date
 from psycopg.rows import class_row, dict_row
 from psycopg_pool import ConnectionPool
 
-from agents.ports import Order
+from agents.ports import Order, ShipmentEvent
 
 COLONNES_ORDER = """order_id, status, purchased_at, approved_at, delivered_carrier_at,
                     delivered_customer_at, estimated_delivery_date, delay_days, is_late, is_stuck"""
@@ -35,6 +35,12 @@ class PostgresOrderRepository:
         with self.pool.connection() as conn, conn.cursor(row_factory=class_row(Order)) as cur:
             cur.execute(f"SELECT {COLONNES_ORDER} FROM v_orders WHERE customer_unique_id = %s "
                         "ORDER BY purchased_at DESC LIMIT %s", (customer_unique_id, limit))
+            return cur.fetchall()
+
+    def shipment_events(self, order_id: str) -> list[ShipmentEvent]:
+        with self.pool.connection() as conn, conn.cursor(row_factory=class_row(ShipmentEvent)) as cur:
+            cur.execute("SELECT event, event_at, city, state, simulated FROM v_shipment_events "
+                        "WHERE order_id = %s ORDER BY event_at", (order_id,))
             return cur.fetchall()
 
 
