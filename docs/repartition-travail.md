@@ -48,8 +48,8 @@ Demande de l'enseignant : utiliser une base orientée IA comme ChromaDB.
 | 5 | Anas | `data/suivi-colis` | Simulation du suivi des colis (graine fixe) | fait (`e4b3b55`) |
 | 6 | Abderrahmane | `ml/intentions` | Préparation des données ABCD pour les intentions | fait (`2f4a708`) |
 | 7 | Abderrahmane | `ml/intentions` | Classifieur d'intentions : TF-IDF + régression logistique | fait (`8d96fee`) |
-| 8 | Abderrahmane | `ml/intentions` | Classifieur d'intentions : DistilBERT | fait |
-| 9 | Abderrahmane | `ml/intentions` | Comparaison avec le LLM en zero-shot et few-shot | à faire |
+| 8 | Abderrahmane | `ml/intentions` | Classifieur d'intentions : DistilBERT | fait (`c4cfe83`) |
+| 9 | Abderrahmane | `ml/intentions` | Comparaison avec le LLM en zero-shot et few-shot | fait |
 | 10 | Anas | `ml/retard` | Prédiction du retard : préparation des variables | à faire |
 | 11 | Anas | `ml/retard` | Prédiction du retard : comparaison des modèles | à faire |
 | 12 | Mosàb | `agents/retours` | Règles de retour simulées et agent Retours | à faire |
@@ -94,3 +94,4 @@ Demande de l'enseignant : utiliser une base orientée IA comme ChromaDB.
 | 16/12/2026 | 6 | ABCD : 8 034 / 1 004 / 1 004 conversations, traduites en fr et pt-BR (MarianMT, GPU) -> 24 102 exemples d'entraînement ; classes déséquilibrées (suivi_commande 316 conversations, autre 4 016) ; 45 messages manuels (15 par langue) ; 80 tests pytest | ok |
 | 16/12/2026 | 7 | MLflow (expérience « intentions ») : règles actuelles F1 test 0,344 / manuels 0,510 ; TF-IDF + régression logistique (C=2 choisi sur dev) F1 test 0,869 (en 0,878, fr 0,869, pt 0,861) / manuels 0,911 -> objectif ≥ 0,85 atteint ; 4 erreurs sur 45 messages manuels (délai de livraison confondu avec modification, bruit des étiquettes ABCD) ; 82 tests pytest | ok |
 | 16/12/2026 | 8 | DistilBERT multilingue (distilbert-base-multilingual-cased), 3 époques sur GPU en 5,5 min, progression suivie en direct (console + graphique MLflow) ; F1 dev 0,878 -> 0,887 -> 0,892 ; F1 test 0,868 (en 0,885, fr 0,866, pt 0,854), à égalité avec TF-IDF ; F1 manuels 0,818 (8 erreurs sur 45, contre 4 pour TF-IDF) | ok |
+| 16/12/2026 | 9 | Même échantillon pour 5 modèles (600 messages test + 45 manuels) : règles 0,348, TF-IDF 0,873, DistilBERT 0,874, LLM zero-shot 0,462, LLM few-shot 0,504 (manuels 0,863) ; latences 0,1 / 0,2 / 5,9 / 154 / 150 ms par message ; choix : TF-IDF pour le Triage (ml/intentions/resultats.md) | ok |
