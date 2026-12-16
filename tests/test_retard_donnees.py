@@ -32,3 +32,14 @@ def test_variables_connues_a_la_remise_au_transporteur():
     assert v.retard_j == 5 and v.delai_approbation_h == 2 and v.delai_remise_j == 3
     assert v.marge_j == pytest.approx(17.58, abs=0.01) and v.part_frais_port == pytest.approx(0.1)
     assert v.meme_etat == 0 and 350 < v.distance_km < 370 and v.split == "train"
+
+
+def test_mesures_du_retard():
+    pytest.importorskip("mlflow")
+    import numpy as np
+
+    from ml.retard.entrainer import mesures
+
+    m = mesures(np.array([-10, 3, 5, -2]), np.array([-8, 1, -1, 2]), "test")
+    assert m["test_mae"] == 3.5
+    assert m["test_rappel_retards"] == 0.5 and m["test_precision_retards"] == 0.5
