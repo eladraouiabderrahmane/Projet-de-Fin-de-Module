@@ -45,8 +45,8 @@ Demande de l'enseignant : utiliser une base orientée IA comme ChromaDB.
 | 2 | Abderrahmane | `ml/mlflow` | Serveur MLflow dans Docker Compose | fait (`23f1d6e`) |
 | 3 | Mosàb | `fix/cas-10-17` | Correction des cas 10 et 17 : annulation et phrases clés | fait (`c0e569d`) |
 | 4 | Mosàb | `rag/chromadb` | ChromaDB à la place de pgvector | fait (`bbc954d`) |
-| 5 | Anas | `data/suivi-colis` | Simulation du suivi des colis (graine fixe) | fait |
-| 6 | Abderrahmane | `ml/intentions` | Préparation des données ABCD pour les intentions | à faire |
+| 5 | Anas | `data/suivi-colis` | Simulation du suivi des colis (graine fixe) | fait (`e4b3b55`) |
+| 6 | Abderrahmane | `ml/intentions` | Préparation des données ABCD pour les intentions | fait |
 | 7 | Abderrahmane | `ml/intentions` | Classifieur d'intentions : TF-IDF + régression logistique | à faire |
 | 8 | Abderrahmane | `ml/intentions` | Classifieur d'intentions : DistilBERT | à faire |
 | 9 | Abderrahmane | `ml/intentions` | Comparaison avec le LLM en zero-shot et few-shot | à faire |
@@ -91,3 +91,4 @@ Demande de l'enseignant : utiliser une base orientée IA comme ChromaDB.
 | 15/12/2026 | 3 | 64 tests pytest (9 nouveaux) ; évaluation 20 cas avec le LLM : 19/20 (cas 17 corrigé, cas 10 garde « aucune livraison »), escalade correcte 100 %, p95 1,9 s ; cas 13 reste en échec (prévu au commit 17) | ok |
 | 16/12/2026 | 4 | PostgreSQL passé sur l'image `postgres:16` (extension vector supprimée, 99 441 commandes intactes) ; ChromaDB lancé, données conservées après redémarrage ; 68 tests pytest dont intégration réelle (question en français → avis en anglais avec bge-m3) ; `/health` : `chroma: true` ; appel `/chat` ok | ok |
 | 16/12/2026 | 5 | 582 241 événements (97 659 commandes expédiées) ; 0 étape future visible ; ordre chronologique respecté (sauf 23 anomalies Olist connues) ; 2 exécutions = même empreinte (graine fixe) ; 76 tests pytest ; évaluation 19/20, sans régression. Remarque : en anglais le LLM traduit parfois « remise au transporteur » par « returned to the carrier » | ok |
+| 16/12/2026 | 6 | ABCD : 8 034 / 1 004 / 1 004 conversations, traduites en fr et pt-BR (MarianMT, GPU) -> 24 102 exemples d'entraînement ; classes déséquilibrées (suivi_commande 316 conversations, autre 4 016) ; 45 messages manuels (15 par langue) ; 80 tests pytest | ok |

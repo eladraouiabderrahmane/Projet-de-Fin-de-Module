@@ -8,3 +8,4 @@ psycopg[binary]>=3.2
 # DistilBERT (GPU conseillé : https://pytorch.org/get-started/locally/)
 torch>=2.4
 transformers>=4.45
+sentencepiece>=0.2  # tokenizer du modèle de traduction (augmentation fr/pt)
