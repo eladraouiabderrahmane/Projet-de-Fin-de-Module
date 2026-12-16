@@ -19,7 +19,8 @@ from agents.graph import construire_graphe
 from agents.redaction import creer_llm, prechauffer
 from backend.base_connaissances import connecter
 from backend.config import get_settings
-from backend.repositories import ConversationRepository, PostgresOrderRepository, PostgresTicketRepository
+from backend.repositories import (ConversationRepository, PostgresOrderRepository, PostgresReturnRepository,
+                                  PostgresTicketRepository)
 from backend.tracing import Tracing
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s : %(message)s")
@@ -39,7 +40,8 @@ async def lifespan(app: FastAPI):
     app.state.orders = PostgresOrderRepository(pool)
     app.state.tracing = Tracing(settings)
     app.state.connaissances = connecter(settings.chroma_url, settings.ollama_url, settings.embedding_model)
-    app.state.graph = construire_graphe(app.state.orders, PostgresTicketRepository(pool), llm)
+    app.state.graph = construire_graphe(app.state.orders, PostgresTicketRepository(pool), llm,
+                                        PostgresReturnRepository(pool))
     log.info("API prête (LLM : %s, Langfuse : %s)",
              settings.ollama_model if llm else "désactivé", "activé" if app.state.tracing.enabled else "désactivé")
     yield

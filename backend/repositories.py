@@ -11,7 +11,7 @@ from datetime import date
 from psycopg.rows import class_row, dict_row
 from psycopg_pool import ConnectionPool
 
-from agents.ports import Order, ShipmentEvent
+from agents.ports import Order, RefundRequest, ShipmentEvent
 
 COLONNES_ORDER = """order_id, status, purchased_at, approved_at, delivered_carrier_at,
                     delivered_customer_at, estimated_delivery_date, delay_days, is_late, is_stuck"""
@@ -55,6 +55,36 @@ class PostgresTicketRepository:
                 "INSERT INTO tickets (conversation_id, order_id, priority, reason) "
                 "VALUES (%s, %s, %s, %s) RETURNING id",
                 (conversation_id, order_id, priority, reason),
+            ).fetchone()
+            return str(row[0])
+
+
+class PostgresReturnRepository:
+    def __init__(self, pool: ConnectionPool):
+        self.pool = pool
+
+    def policies(self) -> dict[str, int]:
+        with self.pool.connection() as conn:
+            return dict(conn.execute("SELECT motif, delai_jours FROM return_policies").fetchall())
+
+    def order_amount(self, order_id: str):
+        with self.pool.connection() as conn:
+            return conn.execute("SELECT sum(price + freight_value) FROM order_items WHERE order_id = %s",
+                                (order_id,)).fetchone()[0]
+
+    def refund_requests(self, order_id: str) -> list[RefundRequest]:
+        with self.pool.connection() as conn, conn.cursor(row_factory=class_row(RefundRequest)) as cur:
+            cur.execute("SELECT id::text, order_id, status, amount, created_at FROM refund_requests "
+                        "WHERE order_id = %s ORDER BY created_at DESC", (order_id,))
+            return cur.fetchall()
+
+    def create_refund_request(self, *, order_id, conversation_id, ticket_id, amount, reason) -> str:
+        # le statut n'est jamais fourni : la valeur par défaut « en_attente » s'applique toujours
+        with self.pool.connection() as conn:
+            row = conn.execute(
+                "INSERT INTO refund_requests (order_id, conversation_id, ticket_id, amount, reason) "
+                "VALUES (%s, %s, %s, %s, %s) RETURNING id",
+                (order_id, conversation_id, ticket_id, amount, reason),
             ).fetchone()
             return str(row[0])
 

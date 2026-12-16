@@ -193,6 +193,20 @@ CREATE TABLE IF NOT EXISTS refund_requests (
 );
 CREATE INDEX IF NOT EXISTS refund_requests_status_idx ON refund_requests (status);
 
+-- Règles de retour de la boutique (SIMULÉES : Olist n'en fournit pas). Inspirées du
+-- Code de défense du consommateur brésilien : droit de rétractation de 7 jours pour
+-- un achat en ligne (art. 49), 90 jours pour un produit durable défectueux (art. 26).
+CREATE TABLE IF NOT EXISTS return_policies (
+    motif       text PRIMARY KEY CHECK (motif IN ('retractation', 'defaut')),
+    delai_jours integer NOT NULL CHECK (delai_jours > 0),  -- à compter de la livraison
+    description text NOT NULL,
+    simulated   boolean NOT NULL DEFAULT true
+);
+INSERT INTO return_policies (motif, delai_jours, description) VALUES
+    ('retractation', 7, 'Changement d''avis, taille ou couleur qui ne convient pas : retour possible 7 jours après la livraison'),
+    ('defaut', 90, 'Produit défectueux, cassé ou abîmé : retour possible 90 jours après la livraison')
+ON CONFLICT (motif) DO UPDATE SET delai_jours = EXCLUDED.delai_jours, description = EXCLUDED.description;
+
 -- ---------------------------------------------------------------------
 -- Vues : état des données à la date courante (support_now())
 -- Tout événement postérieur à la date courante est masqué.

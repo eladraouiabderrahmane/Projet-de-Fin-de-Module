@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import date, datetime
+from decimal import Decimal
 from typing import Protocol
 
 
@@ -75,3 +76,29 @@ class KnowledgeBase(Protocol):
     def rechercher(self, collection: str, question: str, n: int = 5,
                    filtre: dict | None = None) -> list[Passage]:
         """Passages les plus proches de la question (recherche sémantique)."""
+
+
+@dataclass(frozen=True)
+class RefundRequest:
+    """Demande de remboursement (table refund_requests). Seul un humain la valide ou la refuse."""
+
+    id: str
+    order_id: str
+    status: str  # en_attente, valide, refuse
+    amount: Decimal
+    created_at: datetime
+
+
+class ReturnRepository(Protocol):
+    def policies(self) -> dict[str, int]:
+        """Délai de retour en jours après la livraison, par motif (retractation, defaut)."""
+
+    def order_amount(self, order_id: str) -> Decimal:
+        """Montant payé pour la commande (articles + frais de port)."""
+
+    def refund_requests(self, order_id: str) -> list[RefundRequest]:
+        """Demandes déjà faites pour cette commande, de la plus récente à la plus ancienne."""
+
+    def create_refund_request(self, *, order_id: str, conversation_id: str | None, ticket_id: str | None,
+                              amount: Decimal, reason: str) -> str:
+        """Enregistre une demande « en_attente ». Aucune méthode ne permet à un agent de la valider."""

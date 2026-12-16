@@ -66,6 +66,7 @@ def main():
     reussis = [x for x in resultats if x["reussi"]]
     avec_intent = [(c["attendu"]["intent"], x["obtenu"]["intent"]) for c, x in zip(cas_test, resultats) if "intent" in c["attendu"]]
     avec_faits = [x for x in resultats if "contient" in x["checks"]]
+    avec_escalade = [x for x in resultats if "escalade" in x["checks"]]
     durees = sorted(x["duree_s"] for x in resultats)
     auto = [x for x in reussis if not x["obtenu"]["escalated"]]
 
@@ -76,7 +77,7 @@ def main():
         "taux_reussite": round(len(reussis) / n, 3),
         "precision_intentions": round(sum(a == b for a, b in avec_intent) / len(avec_intent), 3),
         "f1_macro_intentions": round(f1_macro(*zip(*avec_intent)), 3),
-        "escalade_correcte": round(sum(x["checks"]["escalade"] for x in resultats) / n, 3),
+        "escalade_correcte": round(sum(x["checks"]["escalade"] for x in avec_escalade) / len(avec_escalade), 3),
         "faits_corrects": round(sum(x["checks"]["contient"] for x in avec_faits) / len(avec_faits), 3),
         "resolution_automatique": round(len(auto) / n, 3),
         "latence_mediane_s": round(statistics.median(durees), 2),

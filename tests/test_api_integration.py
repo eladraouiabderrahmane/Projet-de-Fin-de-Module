@@ -101,3 +101,15 @@ def test_suivi_du_colis_en_transit_sans_etape_future(client, demo):
     assert events and events[0].event == "remis_transporteur"
     assert all(e.event_at.date() <= date(2026, 12, 10) for e in events)
     assert "livre" not in [e.event for e in events]
+
+
+def test_demande_de_retour_enregistree_en_attente_d_un_humain(client, demo):
+    cas = demo["livrée à temps"]
+    r = client.post("/chat", json={"message": "Le produit est arrivé cassé, je veux être remboursé",
+                                   "customer_unique_id": cas["customer_unique_id"]}).json()
+    assert r["intent"] == "retour_remboursement" and r["agent"] == "retours"
+    with psycopg.connect(get_settings().dsn) as conn:
+        demandes = conn.execute("SELECT status, decided_by, decided_at FROM refund_requests WHERE order_id = %s",
+                                (r["order_id"],)).fetchall()
+    # une seule demande même si le test est relancé, jamais décidée par l'agent
+    assert demandes == [("en_attente", None, None)]
