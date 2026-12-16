@@ -1,0 +1,45 @@
+{"texte": "Bonjour, je n'ai toujours pas reçu mon colis, il devait arriver la semaine dernière", "intention": "suivi_commande", "langue": "fr"}
+{"texte": "Je n'ai toujours rien reçu, c'est normal ?", "intention": "suivi_commande", "langue": "fr"}
+{"texte": "Quand est-ce que ma commande sera livrée ?", "intention": "suivi_commande", "langue": "fr"}
+{"texte": "Je voudrais annuler ma commande, je me suis trompé d'article", "intention": "modification_commande", "langue": "fr"}
+{"texte": "Est-il possible de changer l'adresse de livraison de ma commande ?", "intention": "modification_commande", "langue": "fr"}
+{"texte": "J'ai commandé deux exemplaires par erreur, pouvez-vous en retirer un ?", "intention": "modification_commande", "langue": "fr"}
+{"texte": "Le produit est arrivé abîmé, je veux être remboursé", "intention": "retour_remboursement", "langue": "fr"}
+{"texte": "La taille ne me va pas, comment faire un retour ?", "intention": "retour_remboursement", "langue": "fr"}
+{"texte": "J'ai renvoyé l'article il y a deux semaines et je n'ai pas encore été remboursé", "intention": "retour_remboursement", "langue": "fr"}
+{"texte": "Est-ce que cette veste existe en bleu marine ?", "intention": "question_produit", "langue": "fr"}
+{"texte": "Quelle est votre politique de retour avant que j'achète ?", "intention": "question_produit", "langue": "fr"}
+{"texte": "Ce produit est en rupture de stock, quand sera-t-il de nouveau disponible ?", "intention": "question_produit", "langue": "fr"}
+{"texte": "Je n'arrive plus à me connecter à mon compte", "intention": "autre", "langue": "fr"}
+{"texte": "Mon code promo ne fonctionne pas au moment de payer", "intention": "autre", "langue": "fr"}
+{"texte": "Le site est très lent et mon panier se vide tout seul", "intention": "autre", "langue": "fr"}
+{"texte": "Hi, my package still hasn't arrived and it's been ten days", "intention": "suivi_commande", "langue": "en"}
+{"texte": "When will my order be delivered?", "intention": "suivi_commande", "langue": "en"}
+{"texte": "I never received my order, can you check what happened?", "intention": "suivi_commande", "langue": "en"}
+{"texte": "I want to cancel my order please", "intention": "modification_commande", "langue": "en"}
+{"texte": "Can I change the shipping address on my order?", "intention": "modification_commande", "langue": "en"}
+{"texte": "I ordered the wrong size, can you change the item before it ships?", "intention": "modification_commande", "langue": "en"}
+{"texte": "The item arrived broken and I want my money back", "intention": "retour_remboursement", "langue": "en"}
+{"texte": "How do I return a shirt that doesn't fit?", "intention": "retour_remboursement", "langue": "en"}
+{"texte": "I returned my order but I still haven't got my refund", "intention": "retour_remboursement", "langue": "en"}
+{"texte": "Is this jacket waterproof?", "intention": "question_produit", "langue": "en"}
+{"texte": "What are the benefits of the gold membership?", "intention": "question_produit", "langue": "en"}
+{"texte": "When will these boots be back in stock?", "intention": "question_produit", "langue": "en"}
+{"texte": "I forgot my password and can't log in", "intention": "autre", "langue": "en"}
+{"texte": "There is a fee on my bill that I don't understand", "intention": "autre", "langue": "en"}
+{"texte": "Your website keeps crashing when I search for products", "intention": "autre", "langue": "en"}
+{"texte": "Olá, meu pedido ainda não chegou e já passou do prazo", "intention": "suivi_commande", "langue": "pt"}
+{"texte": "Quando meu pedido vai ser entregue?", "intention": "suivi_commande", "langue": "pt"}
+{"texte": "Não recebi minha encomenda, podem verificar?", "intention": "suivi_commande", "langue": "pt"}
+{"texte": "Quero cancelar meu pedido", "intention": "modification_commande", "langue": "pt"}
+{"texte": "Posso mudar o endereço de entrega do meu pedido?", "intention": "modification_commande", "langue": "pt"}
+{"texte": "Comprei o produto errado, dá para trocar antes do envio?", "intention": "modification_commande", "langue": "pt"}
+{"texte": "O produto chegou quebrado, quero meu dinheiro de volta", "intention": "retour_remboursement", "langue": "pt"}
+{"texte": "Como faço para devolver uma camisa que ficou pequena?", "intention": "retour_remboursement", "langue": "pt"}
+{"texte": "Devolvi o produto e ainda não recebi o reembolso", "intention": "retour_remboursement", "langue": "pt"}
+{"texte": "Essa calça jeans é azul escuro ou preta?", "intention": "question_produit", "langue": "pt"}
+{"texte": "Qual é a política de devolução da loja?", "intention": "question_produit", "langue": "pt"}
+{"texte": "Quando esse tênis volta ao estoque?", "intention": "question_produit", "langue": "pt"}
+{"texte": "Não consigo entrar na minha conta", "intention": "autre", "langue": "pt"}
+{"texte": "Meu cupom de desconto não está funcionando", "intention": "autre", "langue": "pt"}
+{"texte": "O site está muito lento e o carrinho não carrega", "intention": "autre", "langue": "pt"}

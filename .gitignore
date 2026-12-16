@@ -33,3 +33,4 @@ mlruns/
 .DS_Store
 Thumbs.db
 ~$*
+ml/modeles/
