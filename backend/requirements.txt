@@ -8,3 +8,4 @@ langchain-core>=1.0
 langchain-ollama>=1.0
 langfuse>=5.0
 httpx>=0.27
+chromadb-client>=1.5  # client HTTP seul (le serveur tourne dans Docker)

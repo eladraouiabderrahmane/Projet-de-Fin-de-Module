@@ -25,6 +25,10 @@ class Settings(BaseSettings):
     # au-delà, la réponse factuelle part sans reformulation (objectif p95 < 8 s)
     llm_timeout_s: float = 6.0
 
+    # ChromaDB (base de connaissances des agents RAG) et modèle d'embeddings (Ollama, multilingue)
+    chroma_url: str = "http://localhost:8001"
+    embedding_model: str = "bge-m3"
+
     # Langfuse (traçage) : désactivé si les clés sont absentes
     langfuse_public_key: str | None = "pk-lf-local-dev"
     langfuse_secret_key: str | None = "sk-lf-local-dev"

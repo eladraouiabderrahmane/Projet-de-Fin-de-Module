@@ -17,6 +17,7 @@ from pydantic import BaseModel, Field
 
 from agents.graph import construire_graphe
 from agents.redaction import creer_llm, prechauffer
+from backend.base_connaissances import connecter
 from backend.config import get_settings
 from backend.repositories import ConversationRepository, PostgresOrderRepository, PostgresTicketRepository
 from backend.tracing import Tracing
@@ -37,6 +38,7 @@ async def lifespan(app: FastAPI):
     app.state.conversations = ConversationRepository(pool)
     app.state.orders = PostgresOrderRepository(pool)
     app.state.tracing = Tracing(settings)
+    app.state.connaissances = connecter(settings.chroma_url, settings.ollama_url, settings.embedding_model)
     app.state.graph = construire_graphe(app.state.orders, PostgresTicketRepository(pool), llm)
     log.info("API prête (LLM : %s, Langfuse : %s)",
              settings.ollama_model if llm else "désactivé", "activé" if app.state.tracing.enabled else "désactivé")
@@ -76,8 +78,10 @@ def health():
     with app.state.pool.connection() as conn:
         today = conn.execute("SELECT support_now()::date").fetchone()[0]
     s = app.state.settings
+    kb = app.state.connaissances
     return {"status": "ok", "date_courante": today.isoformat(),
-            "llm": s.ollama_model if s.llm_enabled else None, "langfuse": app.state.tracing.enabled}
+            "llm": s.ollama_model if s.llm_enabled else None, "langfuse": app.state.tracing.enabled,
+            "chroma": kb is not None and kb.disponible()}
 
 
 @app.post("/chat", response_model=ChatResponse)

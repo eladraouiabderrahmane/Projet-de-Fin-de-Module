@@ -6,11 +6,11 @@ Documentation : [`docs/architecture.md`](docs/architecture.md), [`docs/suivi/`](
 
 ## Démarrage
 
-Prérequis : Docker Desktop, Python 3.11+, [Ollama](https://ollama.com) avec le modèle `qwen2.5:3b` (`ollama pull qwen2.5:3b`), un token Kaggle (voir `data/README.md`).
+Prérequis : Docker Desktop, Python 3.11+, [Ollama](https://ollama.com) avec le modèle `qwen2.5:3b` et le modèle d'embeddings `bge-m3` (`ollama pull qwen2.5:3b`, `ollama pull bge-m3`), un token Kaggle (voir `data/README.md`).
 
 ```bash
 pip install -r requirements.txt -r backend/requirements.txt
-docker compose up -d                 # PostgreSQL (5433), Redis (6379), API (8000)
+docker compose up -d                 # PostgreSQL (5433), ChromaDB (8001), Redis (6379), API (8000)
 python data/download.py              # ~1,2 Go, une seule fois
 python data/load_olist.py            # import dans PostgreSQL (~15 s)
 docker compose restart api
@@ -44,6 +44,11 @@ docker compose --profile ml up -d    # interface : http://localhost:5001
 
 Les scripts d'entraînement de `ml/` passent par `ml/suivi.py` : ils envoient leurs runs au serveur MLflow s'il tourne, sinon ils les enregistrent en local dans `mlruns/` (`mlflow ui --backend-store-uri sqlite:///mlruns/mlflow.db` pour les consulter).
 
+## Bases de données
+
+- **PostgreSQL** : source de vérité (commandes, clients, avis, tickets, remboursements). Les agents la lisent par des requêtes SQL paramétrées : le statut d'une commande doit être exact.
+- **ChromaDB** : base vectorielle pour les agents qui font du RAG (avis et fiches produits Amazon, règles de retour, FAQ). Les embeddings sont calculés par Ollama avec `bge-m3`, un modèle multilingue : une question en français retrouve un avis écrit en anglais. Accès : `backend/base_connaissances.py`.
+
 ## Fonctionnement
 
 ```
@@ -70,7 +75,7 @@ python -m pytest              # tests unitaires + tests d'intégration (si la ba
 
 ```
 agents/      graphe LangGraph et agents (aucun accès direct à la base : interfaces dans agents/ports.py)
-backend/     API FastAPI, adaptateurs PostgreSQL, traçage Langfuse
+backend/     API FastAPI, adaptateurs PostgreSQL et ChromaDB, traçage Langfuse
 data/        téléchargement et import des données (données brutes non versionnées)
 db/          schéma SQL
 ml/          entraînement des modèles, suivi MLflow
