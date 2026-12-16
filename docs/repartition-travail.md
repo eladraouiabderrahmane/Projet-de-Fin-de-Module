@@ -47,8 +47,8 @@ Demande de l'enseignant : utiliser une base orientée IA comme ChromaDB.
 | 4 | Mosàb | `rag/chromadb` | ChromaDB à la place de pgvector | fait (`bbc954d`) |
 | 5 | Anas | `data/suivi-colis` | Simulation du suivi des colis (graine fixe) | fait (`e4b3b55`) |
 | 6 | Abderrahmane | `ml/intentions` | Préparation des données ABCD pour les intentions | fait (`2f4a708`) |
-| 7 | Abderrahmane | `ml/intentions` | Classifieur d'intentions : TF-IDF + régression logistique | fait |
-| 8 | Abderrahmane | `ml/intentions` | Classifieur d'intentions : DistilBERT | à faire |
+| 7 | Abderrahmane | `ml/intentions` | Classifieur d'intentions : TF-IDF + régression logistique | fait (`8d96fee`) |
+| 8 | Abderrahmane | `ml/intentions` | Classifieur d'intentions : DistilBERT | fait |
 | 9 | Abderrahmane | `ml/intentions` | Comparaison avec le LLM en zero-shot et few-shot | à faire |
 | 10 | Anas | `ml/retard` | Prédiction du retard : préparation des variables | à faire |
 | 11 | Anas | `ml/retard` | Prédiction du retard : comparaison des modèles | à faire |
@@ -93,3 +93,4 @@ Demande de l'enseignant : utiliser une base orientée IA comme ChromaDB.
 | 16/12/2026 | 5 | 582 241 événements (97 659 commandes expédiées) ; 0 étape future visible ; ordre chronologique respecté (sauf 23 anomalies Olist connues) ; 2 exécutions = même empreinte (graine fixe) ; 76 tests pytest ; évaluation 19/20, sans régression. Remarque : en anglais le LLM traduit parfois « remise au transporteur » par « returned to the carrier » | ok |
 | 16/12/2026 | 6 | ABCD : 8 034 / 1 004 / 1 004 conversations, traduites en fr et pt-BR (MarianMT, GPU) -> 24 102 exemples d'entraînement ; classes déséquilibrées (suivi_commande 316 conversations, autre 4 016) ; 45 messages manuels (15 par langue) ; 80 tests pytest | ok |
 | 16/12/2026 | 7 | MLflow (expérience « intentions ») : règles actuelles F1 test 0,344 / manuels 0,510 ; TF-IDF + régression logistique (C=2 choisi sur dev) F1 test 0,869 (en 0,878, fr 0,869, pt 0,861) / manuels 0,911 -> objectif ≥ 0,85 atteint ; 4 erreurs sur 45 messages manuels (délai de livraison confondu avec modification, bruit des étiquettes ABCD) ; 82 tests pytest | ok |
+| 16/12/2026 | 8 | DistilBERT multilingue (distilbert-base-multilingual-cased), 3 époques sur GPU en 5,5 min, progression suivie en direct (console + graphique MLflow) ; F1 dev 0,878 -> 0,887 -> 0,892 ; F1 test 0,868 (en 0,885, fr 0,866, pt 0,854), à égalité avec TF-IDF ; F1 manuels 0,818 (8 erreurs sur 45, contre 4 pour TF-IDF) | ok |
