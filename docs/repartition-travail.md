@@ -51,8 +51,8 @@ Demande de l'enseignant : utiliser une base orientée IA comme ChromaDB.
 | 8 | Abderrahmane | `ml/intentions` | Classifieur d'intentions : DistilBERT | fait (`c4cfe83`) |
 | 9 | Abderrahmane | `ml/intentions` | Comparaison avec le LLM en zero-shot et few-shot | fait (`ae0bc26`) |
 | 10 | Anas | `ml/retard` | Prédiction du retard : préparation des variables | fait (`cf16438`) |
-| 11 | Anas | `ml/retard` | Prédiction du retard : comparaison des modèles | fait |
-| 12 | Mosàb | `agents/retours` | Règles de retour simulées et agent Retours | à faire |
+| 11 | Anas | `ml/retard` | Prédiction du retard : comparaison des modèles | fait (`fa1fe9e`) |
+| 12 | Mosàb | `agents/retours` | Règles de retour simulées et agent Retours | fait |
 
 ### Phase 2 : RAG, segmentation, agent Analyste
 
@@ -97,3 +97,4 @@ Demande de l'enseignant : utiliser une base orientée IA comme ChromaDB.
 | 16/12/2026 | 9 | Même échantillon pour 5 modèles (600 messages test + 45 manuels) : règles 0,348, TF-IDF 0,873, DistilBERT 0,874, LLM zero-shot 0,462, LLM few-shot 0,504 (manuels 0,863) ; latences 0,1 / 0,2 / 5,9 / 154 / 150 ms par message ; choix : TF-IDF pour le Triage (ml/intentions/resultats.md) | ok |
 | 16/12/2026 | 10 | 96 423 commandes livrées, 21 variables connues à la remise au transporteur (dont distance vendeur-client, 0,5 % inconnue) ; découpage temporel train 43 647 / dev 20 626 / test 32 150 ; part de commandes en retard : 5,6 % / 12,9 % / 4,4 % (1er trimestre 2018 atypique) ; marge restante la plus corrélée au retard (-0,58) ; 85 tests pytest | ok |
 | 16/12/2026 | 11 | MLflow (expérience « retard ») ; validation croisée temporelle sur 4 trimestres (un seul trimestre de dev était trompeur) ; MAE test : baseline 6,98, régression linéaire 4,53 (-35 %), Random Forest 3,72 (-47 %), Gradient Boosting 3,16 (-55 %) -> objectif -15 % atteint ; régression linéaire retenue par la règle fixée à l'avance (égalité 4,62 en validation) ; 86 tests pytest | ok |
+| 16/12/2026 | 12 | Table return_policies (7 j rétractation, 90 j défaut, simulated) ; agent Retours : demande « en_attente » + ticket, jamais de statut choisi par l'agent, pas de doublon ; 98 tests pytest dont intégration réelle (demande en_attente sans décideur, test relancé 2 fois = 1 seule demande) ; évaluation 19/20, cas 15-16 traités par l'agent Retours (résolution automatique 75 % : aux passages suivants ces cas donnent l'état de la demande existante) ; la date de création réelle n'est plus affichée (incohérente avec la date simulée) | ok |

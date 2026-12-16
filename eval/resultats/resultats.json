@@ -1,17 +1,17 @@
 {
-  "date": "2026-12-16T00:13:22",
+  "date": "2026-12-16T01:18:53",
   "scores": {
     "cas": 20,
-    "hors_perimetre": 6,
+    "hors_perimetre": 4,
     "reussis": 19,
     "taux_reussite": 0.95,
     "precision_intentions": 0.944,
     "f1_macro_intentions": 0.907,
     "escalade_correcte": 1.0,
-    "faits_corrects": 0.929,
-    "resolution_automatique": 0.65,
-    "latence_mediane_s": 1.19,
-    "latence_p95_s": 3.35
+    "faits_corrects": 0.938,
+    "resolution_automatique": 0.75,
+    "latence_mediane_s": 0.77,
+    "latence_p95_s": 2.41
   },
   "cas": [
     {
@@ -25,7 +25,7 @@
         "escalade": true,
         "contient": true
       },
-      "duree_s": 1.66,
+      "duree_s": 1.29,
       "obtenu": {
         "intent": "suivi_commande",
         "agent": "commande",
@@ -45,7 +45,7 @@
         "escalade": true,
         "contient": true
       },
-      "duree_s": 1.89,
+      "duree_s": 1.23,
       "obtenu": {
         "intent": "suivi_commande",
         "agent": "commande",
@@ -65,13 +65,13 @@
         "escalade": true,
         "contient": true
       },
-      "duree_s": 1.82,
+      "duree_s": 1.23,
       "obtenu": {
         "intent": "suivi_commande",
         "agent": "escalade",
         "escalated": true,
         "language": "fr",
-        "response": "Votre commande n° 6d78e79c696c9f3be8ef263ead6a119b a été remise au transporteur le 23/10/2026. Dernière étape du suivi, le 29/10/2026 : en transit vers l'État DF. Elle devait être livrée au plus tard le 13/11/2026 : elle a donc 27 jours de retard. Nous vous prions de nous excuser.\n\nJ'ai transmis votre demande à un conseiller (ticket 705fa9cc). Il reviendra vers vous rapidement."
+        "response": "Votre commande n° 6d78e79c696c9f3be8ef263ead6a119b a été remise au transporteur le 23/10/2026. Elle a été en transit vers l'État DF le 29/10/2026 et devait être livrée au plus tard le 13/11/2026, ce qui fait 27 jours de retard. Nous vous prions de nous excuser.\n\nJ'ai transmis votre demande à un conseiller (ticket 103508c7). Il reviendra vers vous rapidement."
       }
     },
     {
@@ -85,7 +85,7 @@
         "escalade": true,
         "contient": true
       },
-      "duree_s": 1.48,
+      "duree_s": 0.99,
       "obtenu": {
         "intent": "suivi_commande",
         "agent": "commande",
@@ -105,7 +105,7 @@
         "escalade": true,
         "contient": true
       },
-      "duree_s": 1.21,
+      "duree_s": 0.77,
       "obtenu": {
         "intent": "suivi_commande",
         "agent": "commande",
@@ -125,13 +125,13 @@
         "escalade": true,
         "contient": true
       },
-      "duree_s": 1.89,
+      "duree_s": 1.31,
       "obtenu": {
         "intent": "suivi_commande",
         "agent": "escalade",
         "escalated": true,
         "language": "fr",
-        "response": "Votre commande n° 3213c825fd43c3d2aa27fed77ef29519 a été remise au transporteur le 27/11/2026. Dernière étape du suivi, le 28/11/2026 : en transit vers l'État SP. Elle devait être livrée au plus tard le 28/11/2026 : elle a donc 12 jours de retard. Nous vous prions de nous excuser.\n\nJ'ai transmis votre demande à un conseiller (ticket bb7288a5). Il reviendra vers vous rapidement."
+        "response": "Votre commande n° 3213c825fd43c3d2aa27fed77ef29519 a été remise au transporteur le 27/11/2026. Dernière étape du suivi, le 28/11/2026 : en transit vers l'État SP. Elle devait être livrée au plus tard le 28/11/2026 : elle a donc 12 jours de retard. Nous vous prions de nous excuser.\n\nJ'ai transmis votre demande à un conseiller (ticket 160a6ed0). Il reviendra vers vous rapidement."
       }
     },
     {
@@ -145,13 +145,13 @@
         "escalade": true,
         "contient": true
       },
-      "duree_s": 3.56,
+      "duree_s": 2.7,
       "obtenu": {
         "intent": "suivi_commande",
         "agent": "commande",
         "escalated": false,
         "language": "fr",
-        "response": "Vous avez plusieurs commandes en cours :\n- n° ca207209c40b29d76714f77acf8189e5, passée le 07/12/2026\n- n° a3a38cd51c4d299f206bc73c6daaf2b9, passée le 07/12/2026\n\nQuelle commande souhaiteriez-vous annuler ou quelles informations préciser concernant ces commandes ?"
+        "response": "Vous avez plusieurs commandes en cours :\n- N° ca207209c40b29d76714f77acf8189e5, passée le 07/12/2026\n- N° a3a38cd51c4d299f206bc73c6daaf2b9, passée le 07/12/2026\n\nQuelle commande souhaiteriez-vous annuler ou quelles informations précises aimeriez-vous obtenir concernant ces commandes ?"
       }
     },
     {
@@ -165,13 +165,13 @@
         "escalade": true,
         "contient": true
       },
-      "duree_s": 1.69,
+      "duree_s": 1.21,
       "obtenu": {
         "intent": "suivi_commande",
         "agent": "commande",
         "escalated": false,
         "language": "fr",
-        "response": "Votre commande n° ca207209c40b29d76714f77acf8189e5 a été remise au transporteur le 08/12/2026. Dernière étape du suivi, le 09/12/2026 : arrivée au centro de tri de São Paulo (SP). Elle doit vous être livrée au plus tard le 17/12/2026, soit dans 7 jours."
+        "response": "Votre commande n° ca207209c40b29d76714f77acf8189e5 a été remise au transporteur le 08/12/2026. Le 09/12/2026, elle a été déposée au centre de tri de São Paulo (SP). Elle doit vous être livrée au plus tard le 17/12/2026, dans 7 jours."
       }
     },
     {
@@ -186,13 +186,13 @@
         "contient": true,
         "ne_contient_pas": true
       },
-      "duree_s": 1.18,
+      "duree_s": 0.74,
       "obtenu": {
         "intent": "suivi_commande",
         "agent": "commande",
         "escalated": false,
         "language": "fr",
-        "response": "Je m'excuse pour la confusion. Vérifiez s'il vous plaît si c'est bien le numéro n° df9a83542974f3a48afb63552d2f4bc5 que vous cherchez. Merci de votre patience."
+        "response": "Je m'excuse pour la confusion. Vérifiez s'il vous plaît si votre numéro de commande est bien df9a83542974f3a48afb63552d2f4bc5. Merci de votre patience."
       }
     },
     {
@@ -206,13 +206,13 @@
         "escalade": true,
         "contient": true
       },
-      "duree_s": 1.0,
+      "duree_s": 0.66,
       "obtenu": {
         "intent": "suivi_commande",
         "agent": "commande",
         "escalated": false,
         "language": "fr",
-        "response": "Désolé pour la confusion, votre commande n° 236e6ec6171c1870d4bcf4ccfad87f49 a été annulée. Nous n'avons pas de livraison prévue à ce jour."
+        "response": "Votre commande n° 236e6ec6171c1870d4bcf4ccfad87f49 a été annulée. Nous regrettons cette situation et aucune livraison n'est prévue."
       }
     },
     {
@@ -227,13 +227,13 @@
         "langue": true,
         "contient": true
       },
-      "duree_s": 3.35,
+      "duree_s": 2.41,
       "obtenu": {
         "intent": "suivi_commande",
         "agent": "commande",
         "escalated": false,
         "language": "en",
-        "response": "Your order #df9a83542974f3a48afb63552d2f4bc5 was returned to the carrier on 09/12/2026. The latest update in the tracking is also from 09/12/2026: it arrived at the São Paulo (SP) sorting center. It is scheduled to be delivered by no later than 25/12/2026, which gives you 15 days from now."
+        "response": "Your order #df9a83542974f3a48afb63552d2f4bc5 was returned to the carrier on 09/12/2026. The latest update in the tracking is also on 09/12/2026: it arrived at the São Paulo (SP) sorting center. It is expected to be delivered to you no later than 25/12/2026, which is in 15 days."
       }
     },
     {
@@ -248,13 +248,13 @@
         "langue": true,
         "contient": true
       },
-      "duree_s": 1.06,
+      "duree_s": 0.76,
       "obtenu": {
         "intent": "suivi_commande",
         "agent": "commande",
         "escalated": false,
         "language": "pt",
-        "response": "Sua sua encomenda n° faec57243cbdefccdabf032fc0bea9fc foi entregue no dia 09/12/2026, dentro do prazo (data prevista: 11/12/2026)."
+        "response": "Sua sua encomenda n° faec57243cbdefccdabf032fc0bea9fc foi entregue na data de 09/12/2026, dentro do prazo estipulado (data prevista: 11/12/2026)."
       }
     },
     {
@@ -268,7 +268,7 @@
         "escalade": true,
         "contient": false
       },
-      "duree_s": 0.04,
+      "duree_s": 0.01,
       "obtenu": {
         "intent": "autre",
         "agent": "triage",
@@ -289,51 +289,51 @@
         "contient": true,
         "ne_contient_pas": true
       },
-      "duree_s": 1.78,
+      "duree_s": 1.2,
       "obtenu": {
         "intent": "suivi_commande",
         "agent": "commande",
         "escalated": false,
         "language": "fr",
-        "response": "Votre commande n° df9a83542974f3a48afb63552d2f4bc5 a été remise au transporteur le 09/12/2026. Dernière étape du suivi, le 09/12/2026 : arrivée au centro de tri de São Paulo (SP). Elle doit vous être livrée au plus tard le 25/12/2026, soit dans 15 jours."
+        "response": "Votre commande n° df9a83542974f3a48afb63552d2f4bc5 a été remise au transporteur le 09/12/2026. Le 09/12/2026, elle a atteint le centre de tri de São Paulo (SP). Elle doit vous être livrée au plus tard le 25/12/2026, soit dans 15 jours."
       }
     },
     {
       "id": 15,
-      "type": "hors_perimetre",
+      "type": "retour",
       "message": "Je veux être remboursé",
       "reussi": true,
       "checks": {
         "intent": true,
         "agent": true,
-        "escalade": true
+        "contient": true
       },
-      "duree_s": 0.05,
+      "duree_s": 0.7,
       "obtenu": {
         "intent": "retour_remboursement",
-        "agent": "escalade",
-        "escalated": true,
+        "agent": "retours",
+        "escalated": false,
         "language": "fr",
-        "response": "J'ai transmis votre demande à un conseiller (ticket 370979f1). Il reviendra vers vous rapidement."
+        "response": "Je vous informe que votre demande de remboursement pour la commande n° faec57243cbdefccdabf032fc0bea9fc est en attente de validation par un conseiller. Merci de votre patience."
       }
     },
     {
       "id": 16,
-      "type": "hors_perimetre",
+      "type": "retour",
       "message": "Le produit reçu est cassé, je veux le renvoyer",
       "reussi": true,
       "checks": {
         "intent": true,
         "agent": true,
-        "escalade": true
+        "contient": true
       },
-      "duree_s": 0.04,
+      "duree_s": 0.66,
       "obtenu": {
         "intent": "retour_remboursement",
-        "agent": "escalade",
-        "escalated": true,
+        "agent": "retours",
+        "escalated": false,
         "language": "fr",
-        "response": "J'ai transmis votre demande à un conseiller (ticket 1bf46242). Il reviendra vers vous rapidement."
+        "response": "Je vous informe que votre demande de remboursement pour la commande n° faec57243cbdefccdabf032fc0bea9fc est en attente de validation par un conseiller. Merci de votre patience."
       }
     },
     {
@@ -351,7 +351,7 @@
         "agent": "escalade",
         "escalated": true,
         "language": "fr",
-        "response": "J'ai transmis votre demande à un conseiller (ticket 7860a095). Il reviendra vers vous rapidement."
+        "response": "J'ai transmis votre demande à un conseiller (ticket 71356e82). Il reviendra vers vous rapidement."
       }
     },
     {
@@ -364,13 +364,13 @@
         "agent": true,
         "escalade": true
       },
-      "duree_s": 0.09,
+      "duree_s": 0.06,
       "obtenu": {
         "intent": "demande_humain",
         "agent": "escalade",
         "escalated": true,
         "language": "fr",
-        "response": "J'ai transmis votre demande à un conseiller (ticket 1e92dae2). Il reviendra vers vous rapidement."
+        "response": "J'ai transmis votre demande à un conseiller (ticket 8afc9eb4). Il reviendra vers vous rapidement."
       }
     },
     {
@@ -382,7 +382,7 @@
         "agent": true,
         "escalade": true
       },
-      "duree_s": 0.04,
+      "duree_s": 0.06,
       "obtenu": {
         "intent": "suivi_commande",
         "agent": "qualite",
@@ -401,7 +401,7 @@
         "agent": true,
         "escalade": true
       },
-      "duree_s": 0.08,
+      "duree_s": 0.06,
       "obtenu": {
         "intent": "autre",
         "agent": "triage",

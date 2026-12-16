@@ -64,7 +64,9 @@ message -> Triage -> Commande -> Rédaction (LLM) -> Qualité -> réponse
 - **Qualité** : rejette toute reformulation qui ajoute ou retire une date, un numéro ou un nombre ; masque les données personnelles. Au bout de deux rejets : escalade.
 - **Escalade** : crée un ticket (colis bloqué, gros retard, client mécontent, demande d'un conseiller, agents pas encore disponibles).
 
-Les agents Retours/Remboursement, Produit/FAQ et Analyste ne sont pas encore développés : leurs demandes partent vers l'escalade.
+- **Retours & Remboursement** : vérifie l'éligibilité avec les règles de retour (table `return_policies`, simulées d'après le Code de défense du consommateur brésilien : 7 jours pour un changement d'avis, 90 jours pour un produit défectueux), puis enregistre une demande « en attente » et un ticket. Il ne rembourse jamais : seul un conseiller valide ou refuse (contrainte SQL).
+
+Les agents Produit/FAQ et Analyste ne sont pas encore développés : leurs demandes partent vers l'escalade.
 
 ## Tests
 

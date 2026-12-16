@@ -103,6 +103,8 @@ POINTS_CLES = {
     "indisponibilite": ("indisponible", "unavailable", "out of stock", "not available", "indisponivel",
                         "sem estoque"),
     "retard": ("retard", "late", "delay", "atras"),
+    # agent Retours : le client doit savoir qu'un humain décide du remboursement
+    "validation humaine": ("conseiller", "advisor", "agent", "atendente", "valid"),
 }
 
 
