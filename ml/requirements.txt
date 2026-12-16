@@ -9,3 +9,4 @@ psycopg[binary]>=3.2
 torch>=2.4
 transformers>=4.45
 sentencepiece>=0.2  # tokenizer du modèle de traduction (augmentation fr/pt)
+matplotlib>=3.9  # matrices de confusion enregistrées dans MLflow

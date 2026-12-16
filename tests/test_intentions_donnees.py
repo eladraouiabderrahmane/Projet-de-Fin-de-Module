@@ -4,6 +4,8 @@ import json
 from collections import Counter
 from pathlib import Path
 
+import pytest
+
 from ml.intentions.preparer import INTENTIONS, etiquette, texte_client
 
 
@@ -36,3 +38,25 @@ def test_jeu_manuel_equilibre_par_langue_et_intention():
     assert Counter(l["langue"] for l in lignes) == {"fr": 15, "en": 15, "pt": 15}
     assert set(Counter(l["intention"] for l in lignes).values()) == {9}
     assert {l["intention"] for l in lignes} == set(INTENTIONS)
+
+
+def test_regles_ramenees_aux_intentions_abcd():
+    pytest.importorskip("sklearn")
+    pytest.importorskip("mlflow")
+    from ml.intentions.entrainer_tfidf import predire_regles
+
+    assert predire_regles(["Pouvez-vous annuler ma commande ?", "Je veux parler à un conseiller"]) == [
+        "modification_commande", "autre"]
+
+
+def test_pipeline_tfidf_apprend_sur_un_petit_jeu():
+    pytest.importorskip("sklearn")
+    pytest.importorskip("mlflow")
+    from ml.intentions.entrainer_tfidf import pipeline
+
+    textes = ["où est mon colis", "je n'ai pas reçu mon colis", "colis pas reçu",
+              "je veux être remboursé", "remboursement de mon article", "rembourser le produit"] * 3
+    etiquettes = ["suivi_commande"] * 3 + ["retour_remboursement"] * 3
+    modele = pipeline(1.0).fit(textes, etiquettes * 3)
+    assert list(modele.predict(["mon colis n'est pas arrivé", "un remboursement svp"])) == [
+        "suivi_commande", "retour_remboursement"]
